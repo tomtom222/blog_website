@@ -36,113 +36,19 @@
     <!-- Main Content -->
     <div class="container">
         <h1 class="mb-4">Tags</h1>
-        
-        
-        <div class="tag-section" id="example">
-            <h2 class="mb-3">#example</h2>
-            
+        {% for tag in tags|sort %}
+        <div class="tag-section" id="{{ tag }}">
+            <h2 class="mb-3">#{{ tag }}</h2>
+            {% for post in tags[tag] %}
             <article class="blog-post">
-                <h3><a href="posts/example-post.html" class="text-decoration-none text-light">Example Blog Post</a></h3>
+                <h3><a href="{{ post.url }}" class="text-decoration-none text-light">{{ post.title }}</a></h3>
                 <div class="blog-meta">
-                    June 09, 2024
+                    {{ post.date.strftime('%B %d, %Y') }}
                 </div>
-                
             </article>
-            
+            {% endfor %}
         </div>
-        
-        <div class="tag-section" id="markdown">
-            <h2 class="mb-3">#markdown</h2>
-            
-            <article class="blog-post">
-                <h3><a href="posts/example-post.html" class="text-decoration-none text-light">Example Blog Post</a></h3>
-                <div class="blog-meta">
-                    June 09, 2024
-                </div>
-                
-            </article>
-            
-        </div>
-        
-        <div class="tag-section" id="3d-printing">
-            <h2 class="mb-3">#3d-printing</h2>
-            
-            <article class="blog-post">
-                <h3><a href="posts/ht-pla.html" class="text-decoration-none text-light">Turning Up The Heat On HT-PLA's Marketing</a></h3>
-                <div class="blog-meta">
-                    June 09, 2025
-                </div>
-                
-            </article>
-            
-        </div>
-        
-        <div class="tag-section" id="materials">
-            <h2 class="mb-3">#materials</h2>
-            
-            <article class="blog-post">
-                <h3><a href="posts/ht-pla.html" class="text-decoration-none text-light">Turning Up The Heat On HT-PLA's Marketing</a></h3>
-                <div class="blog-meta">
-                    June 09, 2025
-                </div>
-                
-            </article>
-            
-        </div>
-        
-        <div class="tag-section" id="reviews">
-            <h2 class="mb-3">#reviews</h2>
-            
-            <article class="blog-post">
-                <h3><a href="posts/ht-pla.html" class="text-decoration-none text-light">Turning Up The Heat On HT-PLA's Marketing</a></h3>
-                <div class="blog-meta">
-                    June 09, 2025
-                </div>
-                
-            </article>
-            
-        </div>
-        
-        <div class="tag-section" id="retro-tech">
-            <h2 class="mb-3">#retro-tech</h2>
-            
-            <article class="blog-post">
-                <h3><a href="posts/microfilm.html" class="text-decoration-none text-light">Information Density: Microfilm And Microfiche</a></h3>
-                <div class="blog-meta">
-                    June 09, 2025
-                </div>
-                
-            </article>
-            
-        </div>
-        
-        <div class="tag-section" id="storage">
-            <h2 class="mb-3">#storage</h2>
-            
-            <article class="blog-post">
-                <h3><a href="posts/microfilm.html" class="text-decoration-none text-light">Information Density: Microfilm And Microfiche</a></h3>
-                <div class="blog-meta">
-                    June 09, 2025
-                </div>
-                
-            </article>
-            
-        </div>
-        
-        <div class="tag-section" id="history">
-            <h2 class="mb-3">#history</h2>
-            
-            <article class="blog-post">
-                <h3><a href="posts/microfilm.html" class="text-decoration-none text-light">Information Density: Microfilm And Microfiche</a></h3>
-                <div class="blog-meta">
-                    June 09, 2025
-                </div>
-                
-            </article>
-            
-        </div>
-        
-        
+        {% endfor %}
     </div>
 
     <!-- Footer -->
