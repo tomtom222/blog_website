@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seinhuis: Writing My Own Train Control Software - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/seinhuis-drive.png" alt="Seinhuis drive screen with two trains running automatically on an oval track plan" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>Seinhuis: Writing My Own Train Control Software</h1>
+                    <div class="blog-meta mb-4">
+                        December 23, 2026
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#model-railway" class="tag-link">model-railway</a>
+                            
+                            <a href="../tags.html#dcc" class="tag-link">dcc</a>
+                            
+                            <a href="../tags.html#rust" class="tag-link">rust</a>
+                            
+                            <a href="../tags.html#software" class="tag-link">software</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>My model railway is some track and an Arduino running <a href="https://dcc-ex.com/">DCC-EX</a>, an open-source command station. I wanted software where I draw the track, put trains on it, and let them run. The closest thing to that, Koploper, does not support DCC-EX. JMRI does, but it comes with four different panel editors and two systems for automatic running.</p>
+
+<p>So I am building my own. It is called Seinhuis, Dutch for signal box, and that is a working title.</p>
+
+<h2>Choosing a framework by looking at it</h2>
+
+<p>Before picking a language I had the same screen built six times: in Flutter, Tauri with Svelte, Qt Quick, Avalonia, React, and FastAPI with Datastar. All six were clickable and all six looked too much alike to choose on appearance.</p>
+
+<p>The exercise did settle one thing. The FastAPI version could be opened on a phone and stayed in sync with the PC, and I wanted that. I also wanted one program to install, with no separate server. That led to Rust with Tauri: a small desktop program that also serves its interface to phones on the home network. Scan a QR code and you have a throttle in your hand.</p>
+
+<h2>The command station does not know where the trains are</h2>
+
+<p>DCC-EX sends commands to locomotives and reports sensors switching on and off. It has no idea which train tripped a sensor. Seinhuis has to work that out, by tracking each train from block to block.</p>
+
+<p>Automatic running builds on that. A train reserves the next block, waits until every turnout on its route reports the right position, and then leaves. The waiting came out of testing: a moving train could reach a turnout before it had finished moving.</p>
+
+<h2>One drawing for building and driving</h2>
+
+<p><img src="../static/images/seinhuis-planner.png" alt="The Seinhuis track planner with an oval divided into coloured blocks" /></p>
+
+<p>The planner uses real track parts at real sizes, from systems including Piko, Roco, Märklin, Peco and Kato. I added Minitrix because I own it, and Trix Express because I inherited my grandfather's. The plan produces a shopping list and prints at full size across A4 sheets to use as a template.</p>
+
+<p>One button then divides the same drawing into blocks and turnouts, and it becomes the control panel.</p>
+
+<p>The demo oval was a useful check. Built from Piko's published dimensions, it closes to within 0.1 mm, which would not happen if those numbers disagreed with each other.</p>
+
+<h2>Testing without a railway</h2>
+
+<p>Most of the code was written with Claude in a few days, and a simulator made that workable. It speaks the DCC-EX protocol and has a virtual railway behind it, where trains move, trip sensors and derail if a turnout is set wrong. The automated tests run several trains against it and fail if one derails or gets lost.</p>
+
+<p>Later I added support for five other makes of command station, written from their published protocol documents. Four have a simulator. The licence for ESU's ECoS protocol appears to forbid implementing the server side, so that driver has never exchanged a message with anything.</p>
+
+<p>There are now 423 automated tests, a timetable with a fast clock, and a manual in three languages.</p>
+
+<h2>The gap</h2>
+
+<p>Seinhuis has never controlled a real train. A simulator written from the same document as the driver can share its misunderstandings, and I expect the first evening with my own Arduino to prove it. Automatic running also needs sensors in the track, and I still have to work out what to use for those.</p>
+
+<p>That evening is next.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

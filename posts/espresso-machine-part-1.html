@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rebuilding My Espresso Machine, Part 1: The Software Came First - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/espresso-ui-overview.png" alt="Five screens of the espresso controller interface, with a live pressure graph and the settings" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>Rebuilding My Espresso Machine, Part 1: The Software Came First</h1>
+                    <div class="blog-meta mb-4">
+                        December 23, 2026
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#espresso" class="tag-link">espresso</a>
+                            
+                            <a href="../tags.html#esp32" class="tag-link">esp32</a>
+                            
+                            <a href="../tags.html#embedded" class="tag-link">embedded</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>There is a KitchenAid dual-boiler espresso machine on my bench, and I want to replace its thermostats and switches with a proper controller: PID on both boilers, a pump that follows a pressure profile, and a screen that shows what the shot is doing. I have not taken a single screw out of it yet. The software already works.</p>
+
+<p>Starting with the software means the control logic gets debugged against a simulated boiler, where a mistake costs nothing. The real one runs on mains voltage.</p>
+
+<h2>The controller</h2>
+
+<p>The board is a LilyGo T-Display-S3-Long, an ESP32-S3 with a 180 x 640 touch screen. It is about 9 cm long and 3 cm wide, a good shape for the front of a coffee machine. After reserving the pins the display and touch controller need, 13 are left on the header. I estimate the machine needs 8 to 10.</p>
+
+<p>The firmware, which I built with Claude, currently does this:</p>
+
+<ul>
+<li>Holds both boilers at temperature with PID, with an option to never fire both heaters at once.</li>
+<li>Runs five shot profiles with adjustable pre-infusion, soak, ramp and brew pressure. Pressure can decline towards the end of a shot, and a shot can stop on time or on volume.</li>
+<li>Draws pressure and flow live during the shot.</li>
+<li>Handles flushing, a five-cycle backflush, and reminders for backflushing and descaling.</li>
+</ul>
+
+<h2>A coffee machine that runs on a PC</h2>
+
+<p>The control code is plain C++ with no Arduino code in it, so the same code runs on my PC against a simulated machine. The simulator models two boilers, a pump and a puck of coffee. Keyboard shortcuts let me empty the water tank or break a temperature sensor in the middle of a shot.</p>
+
+<p>The controller passes 85 checks this way, covering warm-up, shot shape, volume stop and each of the faults. Another 16 scripted tests tap through the interface. Both firmware builds compile for the board.</p>
+
+<p>The numbers inside the simulator are guesses. I have not measured the boilers or the pump, so every PID value will need tuning again on the real machine.</p>
+
+<h2>Planning for failure</h2>
+
+<p>A heater that sticks on is the fault that worries me most. The firmware switches everything off, and waits for me to acknowledge it, when:</p>
+
+<ul>
+<li>a sensor fails;</li>
+<li>a boiler gets too hot;</li>
+<li>a heater is on and the temperature does not rise;</li>
+<li>a heater is off and the temperature rises anyway;</li>
+<li>the pressure goes too high.</li>
+</ul>
+
+<p>Software cannot open a relay that has welded itself shut. The original thermal fuses therefore stay in series with the heating elements, and each boiler keeps a mechanical thermostat as a hard limit above the software's setpoint.</p>
+
+<h2>What I expect to find inside</h2>
+
+<p>According to <a href="https://coffeesnobs.com.au/forum/equipment/brewing-equipment-midrange-500-1500/926662-budget-project-kitchenaid-dual-boiler-gaggia">a rebuild on the Coffeesnobs forum</a>, this machine is a relative of the Gaggia Classic with a second boiler. The Gaggia has a well-known open controller project, Gaggiuino. I searched for an equivalent for this KitchenAid and found none.</p>
+
+<p>Pumps in this class usually vibrate on half-wave mains, which means ordinary DC speed control does not work on them. They are controlled by skipping mains cycles or cutting into each one, and both need a circuit that detects the zero crossing. I own a pump driver, and the first job is finding out whether it can do that.</p>
+
+<h2>Next</h2>
+
+<p>Part 2 is the teardown: photographs of every connector, the resistance of both elements, and a hand-drawn diagram of the mains circuit. After that I will fit the sensors and log the machine with its original controls still in charge, before the firmware is allowed to switch anything.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

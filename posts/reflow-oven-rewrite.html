@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reflow Oven Could Never Have Switched On - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/reflow-profile.svg" alt="Illustrative reflow temperature profile with preheat, soak, reflow and cooling stages" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>My Reflow Oven Could Never Have Switched On</h1>
+                    <div class="blog-meta mb-4">
+                        December 23, 2026
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#electronics" class="tag-link">electronics</a>
+                            
+                            <a href="../tags.html#esp32" class="tag-link">esp32</a>
+                            
+                            <a href="../tags.html#embedded" class="tag-link">embedded</a>
+                            
+                            <a href="../tags.html#soldering" class="tag-link">soldering</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>In October 2020 I committed the first code for turning a toaster oven into a reflow oven: a machine that solders a whole circuit board at once by heating it along a precise temperature curve. I made two commits and moved on. Six years later I opened the code again to finish it.</p>
+
+<p>It did not link, because two functions were declared and never written. The heater timing was inverted. The emergency-stop flag started out set, so the heater could never have come on at all. That last bug was a blessing, because nothing in the code checked for a broken temperature sensor or limited how hot the oven could get.</p>
+
+<p>I kept the hardware choices and rewrote the firmware from scratch, with Claude.</p>
+
+<h2>The control part</h2>
+
+<p>The controller is an ESP32 with a thermocouple in the oven and a solid-state relay switching the heating elements. A run follows a profile, a series of ramps and holds. If the oven cannot keep up with a ramp, the run waits for it.</p>
+
+<p>The picture at the top shows the general shape; the solder paste's datasheet sets the real numbers.</p>
+
+<p>There are built-in profiles for leaded, lead-free and low-temperature paste, plus two gentle ones for drying and curing. A web page shows the live curve against the planned one and lets me edit profiles. It is compiled into the firmware and needs no internet connection.</p>
+
+<p>A small servo opens the door when heating finishes, so the board cools without me standing next to it.</p>
+
+<h2>Safety rules</h2>
+
+<p>An oven that heats itself unattended is a fire risk, so most of the rules below exist to keep the heater off.</p>
+
+<p>A run starts only when someone holds the button on the oven for one second. The web page can choose a profile and stop a run, but it cannot start one. That way the person starting it is standing in front of it.</p>
+
+<p>These switch the heater off and stay latched until cleared:</p>
+
+<table>
+<thead>
+<tr>
+  <th>Fault</th>
+  <th>Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Thermocouple</td>
+  <td>No valid reading for 2 seconds</td>
+</tr>
+<tr>
+  <td>Too hot</td>
+  <td>270 °C, in any state</td>
+</tr>
+<tr>
+  <td>Overshoot</td>
+  <td>More than 25 °C above the profile's peak</td>
+</tr>
+<tr>
+  <td>No heat</td>
+  <td>Full power for 60 seconds with less than 3 °C rise</td>
+</tr>
+<tr>
+  <td>Heating while off</td>
+  <td>Temperature climbs with the heater commanded off</td>
+</tr>
+<tr>
+  <td>Unexpected restart</td>
+  <td>The chip rebooted, or lost power, in the middle of a run</td>
+</tr>
+</tbody>
+</table>
+
+<p>"No heat" looks harmless, but it also catches a thermocouple that has fallen out of the oven. In that case the controller sees a cold sensor and would keep the heater on forever.</p>
+
+<p>"Heating while off" means the relay has failed closed. Software cannot fix that; it can only sound the alarm. A thermal cutout in series with the element and a second relay are on the list, and neither is fitted yet.</p>
+
+<h2>Where it stands</h2>
+
+<p>The control code passes its tests against a simulated oven on my PC, and the firmware compiles. It has not run on the real oven. The first power-up will be an empty oven, a separate thermometer, and my hand near the plug.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

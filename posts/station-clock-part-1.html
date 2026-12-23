@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building a Station Clock Around a Sheet of Glass - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/station-clock-cad.png" alt="CAD renders of three nested clock axles with toothed pulleys, and of the clock face" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>Building a Station Clock Around a Sheet of Glass</h1>
+                    <div class="blog-meta mb-4">
+                        December 23, 2026
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#clock" class="tag-link">clock</a>
+                            
+                            <a href="../tags.html#cad" class="tag-link">cad</a>
+                            
+                            <a href="../tags.html#3d-printing" class="tag-link">3d-printing</a>
+                            
+                            <a href="../tags.html#build-log" class="tag-link">build-log</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>I am building a station clock, and so far I have bought exactly one part of it: the glass plate. Everything else will be made.</p>
+
+<p>The example I have in mind is the kind of clock made by the German company <a href="https://www.telefonbau-und-normalzeit.de/">Telefonbau und Normalzeit</a>, better known by the TN in its logo: a round black housing, a lit face with heavy black bars for the hours, a spade-shaped hour hand, and a red second hand with a ring on it.</p>
+
+<p>This is a work in progress, and most of it still exists only in CAD.</p>
+
+<h2>It is a big clock</h2>
+
+<p>In the current design the housing is 864 mm across and 150 mm deep. The second hand measures 518 mm from tip to tail, and all three hands are 4 mm thick.</p>
+
+<p>At that size, the small movement from a kitchen clock is no help. The hands need proper axles, on proper bearings.</p>
+
+<h2>Three hands, one centre</h2>
+
+<p>All clocks with a central second hand share a problem: three hands turn around the same point at three different speeds. The usual answer is to nest the axles. The hour hand sits on a wide hollow tube, the minute hand on a narrower tube inside it, and the second hand on a shaft through the middle.</p>
+
+<p>Mine works the same way. The left half of the picture at the top shows the three axles stepping down in size towards the front. Large locking nuts, in sizes from M25 to M35, are part of the design, and thin shims keep the moving parts from rubbing against each other.</p>
+
+<p>At the back, each axle ends in its own toothed pulley with 80 teeth, made for the GT2 belts found in many 3D printers. The three pulleys are the same diameter but sit on axles of different lengths, so they stack up behind each other and each hand gets its own belt.</p>
+
+<p>I started from an existing pulley model and changed it into three versions, which are exported and ready for 3D printing.</p>
+
+<h2>Where it stands</h2>
+
+<p>The hands, the face, the housing, the axles and the bearing mounts are drawn. The main thing left on the mechanical side is finding out how well it all turns once it is made of real material. A 3D-printed axle inside another 3D-printed axle leaves plenty of room for friction.</p>
+
+<p>Next up is turning drawings into parts. I will write part 2 when there is something to photograph.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

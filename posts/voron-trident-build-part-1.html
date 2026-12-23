@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building a Voron Trident 350, Part 1: From Brass Inserts to Electronics Bay - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/voron-build-progress.svg" alt="Build progress: inserts, frame, rails, motion system, heated bed, skirts and electronics bay done; extruder next" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>Building a Voron Trident 350, Part 1: From Brass Inserts to Electronics Bay</h1>
+                    <div class="blog-meta mb-4">
+                        December 23, 2026
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#3d-printing" class="tag-link">3d-printing</a>
+                            
+                            <a href="../tags.html#voron" class="tag-link">voron</a>
+                            
+                            <a href="../tags.html#build-log" class="tag-link">build-log</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>I am building a Voron Trident 350, a 3D printer that arrives as a box of parts. A very large box of parts. This is the log so far, up to the point where the mechanics are mostly done and the electronics are going in.</p>
+
+<h2>1. Brass inserts</h2>
+
+<p>There are a lot of these to get through. They are small threaded inserts that you melt into the printed parts with a soldering iron, so that screws have metal to bite into. About 150 °C worked for most parts.</p>
+
+<p>This kit also puts inserts in some of the fans. It is a good way to mount them, but I had to raise the iron to about 250 °C. All the inserts together took about two hours.</p>
+
+<h2>2. The frame</h2>
+
+<p>The instructions are awesome. The quality of the kit is amazing too, which I did not expect. If you are even a little handy, assembly is smooth sailing. The nuts and bolts are good, and the nut inserts that go behind the linear rails make the build very quick. Spacers and measuring blocks are included to get the alignment right.</p>
+
+<p>Building and squaring the frame took about two hours.</p>
+
+<h2>3. Cleaning and greasing the linear rails</h2>
+
+<p>This is my least favourite step so far, although I do have the right tools for it. There are six rails in total, and the job took about an hour and a half.</p>
+
+<p>For cleaning, I took all the carriages off and put them in a ziplock bag with IPA. That and the ultrasonic cleaner made short work of it.</p>
+
+<p>After drying comes the grease. I used lithium-based grease because I had it on hand, and I had it as a spray can, which I definitely recommend. Spraying through the gaps along the side of the carriage was the only method that worked well for me. Do it upside down and you can see which parts are already greased. Move the bearing three times and you have covered the whole train of balls.</p>
+
+<p>The carriages came with a plastic cage that holds the balls in place, and that is what made the job doable. I tried to pack one without it, and disaster struck: a few balls fell out of the track. I got everything back together quickly with tweezers and did not try that again.</p>
+
+<h2>4. Y axis</h2>
+
+<p>Two linear rails, one left and one right. With the rail nuts from step 2 and 3D-printed jigs to position them, this was easy and painless.</p>
+
+<h2>5. Motors for all-wheel drive</h2>
+
+<p>My build includes an all-wheel-drive (AWD) kit, which drives the belts with four motors where the standard printer uses two. In this step the front motors and the rear motor mounts went in, leaving it almost ready for belts.</p>
+
+<h2>6. The gantry</h2>
+
+<p>The X axis is a square carbon-fibre tube, replacing the original aluminium extrusion. It is super light. I am unsure how much difference that makes, because the linear rail bolted to it is a chonky boy: the largest rail in the kit is reserved for this spot.</p>
+
+<p>Assembly went without a hitch, and mounting the gantry in the machine is a matter of eight bolts. Tramming was almost unnecessary, as everything already seemed perfectly parallel.</p>
+
+<h2>7. Belts</h2>
+
+<p>The main CoreXY belts are made by Gates, so the quality is good. Fitting them was straightforward too. Luckily I am not in a rush, because tensioning them is a multi-day process. I have tensioned them twice so far.</p>
+
+<h2>8. Z axis</h2>
+
+<p>This was a major milestone in my book. With three linear rails and three lead screws installed, all the motion parts of the machine are present.</p>
+
+<h2>9. The heated bed</h2>
+
+<p>This is the heaviest part of the machine: a machined aluminium plate of 350 x 350 x 10 mm, with a magnetic, textured build surface on top and a giant 1,000 W heater underneath. I have no doubt it will heat itself up nicely, along with the rest of the attic where the printer will live.</p>
+
+<h2>10. Skirts</h2>
+
+<p>These panels go around the bottom of the printer, partly for looks and partly because they will house electronics and the machine's feet. They need a fair number of heat inserts. Luckily I had prepared them all in step 1.</p>
+
+<h2>11. Electronics bay</h2>
+
+<p>This kit has an inverted electronics bay, which you reach from inside the machine instead of from underneath. That saves rolling the printer onto its side every time you want to tinker.</p>
+
+<p>The power supply, the solid-state relay, the mains distribution and the M8P control board are all mounted on the bottom plate, along with some cable management strips.</p>
+
+<h2>Next</h2>
+
+<p>The extruder. After that come the wiring and the first time this thing gets switched on, and I will cover those in part 2.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

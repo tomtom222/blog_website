@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What a 75-Watt Server Rack Teaches You About Living Off-Grid - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/offgrid-battery-vs-grid.svg" alt="Bar chart of yearly grid use for three battery sizes and for different amounts of solar" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>What a 75-Watt Server Rack Teaches You About Living Off-Grid</h1>
+                    <div class="blog-meta mb-4">
+                        December 23, 2026
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#homelab" class="tag-link">homelab</a>
+                            
+                            <a href="../tags.html#solar" class="tag-link">solar</a>
+                            
+                            <a href="../tags.html#energy" class="tag-link">energy</a>
+                            
+                            <a href="../tags.html#simulation" class="tag-link">simulation</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>One day I would like to run a house off-grid. To learn how, I am starting with something smaller: my home server rack. It draws 74.5 watts on average, day and night, measured over 30 days. That adds up to 1.8 kWh a day and about 655 kWh a year.</p>
+
+<p>The plan is to run the rack from a 48 V battery. The grid becomes the backup, through a charger that switches on when the battery runs low. Solar panels can join later.</p>
+
+<p>Before buying anything I simulated it hour by hour, using weather data for the central Netherlands from 2019 to 2023 from the EU's <a href="https://re.jrc.ec.europa.eu/pvg_tools/en/">PVGIS</a> service.</p>
+
+<h2>Skip the inverter</h2>
+
+<p>My first design was the usual one: a battery, and an inverter making 230 V for the rack. But every device in the rack turns that 230 V straight back into low-voltage DC. The inverter also uses power just by being on.</p>
+
+<p>Feeding the rack directly from the battery at 48 V removes both losses. Without any solar, the simulated inverter design used 206 kWh a year more than plugging the rack into the wall. The DC design used 89 more.</p>
+
+<p>It also removes the switch-over. The battery is always connected, so in a power cut the charger stops and the servers carry on. Telephone exchanges have worked this way for a very long time.</p>
+
+<h2>A bigger battery does not fix winter</h2>
+
+<p>Battery size looks like the obvious thing to spend money on. With 1.2 kWp of panels, about three of them, the simulation disagrees:</p>
+
+<table>
+<thead>
+<tr>
+  <th>Battery</th>
+  <th>From the grid per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>2.6 kWh</td>
+  <td>123 kWh</td>
+</tr>
+<tr>
+  <td>5.1 kWh</td>
+  <td>95 kWh</td>
+</tr>
+<tr>
+  <td>10.2 kWh</td>
+  <td>80 kWh</td>
+</tr>
+</tbody>
+</table>
+
+<p>Four times the battery saves 43 kWh. Changing the panels does far more:</p>
+
+<table>
+<thead>
+<tr>
+  <th>Panels (5.1 kWh battery)</th>
+  <th>From the grid per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>none</td>
+  <td>746 kWh</td>
+</tr>
+<tr>
+  <td>0.4 kWp</td>
+  <td>303 kWh</td>
+</tr>
+<tr>
+  <td>0.8 kWp</td>
+  <td>154 kWh</td>
+</tr>
+<tr>
+  <td>1.2 kWp</td>
+  <td>95 kWh</td>
+</tr>
+<tr>
+  <td>2.0 kWp</td>
+  <td>47 kWh</td>
+</tr>
+</tbody>
+</table>
+
+<p>The reason is December. One kWp of panels produces 4.55 kWh a day in June and 0.86 in December, while the rack needs 1.8 every day. A battery carries energy from noon to midnight. It cannot carry it from July to January. Even with 2 kWp, more than a quarter of December's power still comes from the grid.</p>
+
+<p>Meanwhile the summer surplus has nowhere to go. With 1.2 kWp, about 650 kWh a year is thrown away, which is as much as the rack uses.</p>
+
+<p>For a house in the Netherlands the lesson is uncomfortable: whatever the battery, you need a second source for winter, or a roof far larger than summer would suggest.</p>
+
+<h2>Details that only show up when you design it</h2>
+
+<p><strong>The controller must fail safe.</strong> If the unit that switches the charger dies with the charger off, the battery drains and the rack goes down. The relay has to be wired so that no signal means "charge".</p>
+
+<p><strong>The monitoring cannot be in charge.</strong> My home automation runs on a server in this rack. It can watch the power system, but it must not control it.</p>
+
+<p><strong>48 V is safe to touch and dangerous to short.</strong> A lithium battery can push thousands of amps into a short circuit, so the main fuse sits right at the battery and every branch has its own breaker.</p>
+
+<h2>Will it pay for itself?</h2>
+
+<p>No. Without panels it costs slightly more to run than the wall socket. With panels it would save 560 kWh a year, perhaps €140, against well over €1,500 in parts. I am treating it as tuition.</p>
+
+<p>The simulation assumes a flat 75 W load and a charger efficiency I have not verified. After a full winter with the real thing I will know how wrong it was.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
