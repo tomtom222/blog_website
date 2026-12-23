@@ -1,7 +1,7 @@
 ---
 title: "Seinhuis: Writing My Own Train Control Software"
 author: "Thomas"
-date: 2026-12-23
+date: 2026-11-21
 image: "static/images/seinhuis-drive.png"
 image_alt: "Seinhuis drive screen with two trains running automatically on an oval track plan"
 tags: ["model-railway", "dcc", "rust", "software"]

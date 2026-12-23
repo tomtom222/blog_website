@@ -1,7 +1,7 @@
 ---
 title: "A Lithophane Generator That Never Uploads Your Photos"
 author: "Thomas"
-date: 2026-12-23
+date: 2026-12-05
 image: "static/images/lithophane-thickness.svg"
 image_alt: "Cross-section of a lithophane showing thin bright areas and thick dark areas in front of a light"
 tags: ["3d-printing", "privacy", "javascript"]

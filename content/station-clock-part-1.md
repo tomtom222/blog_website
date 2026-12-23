@@ -1,7 +1,7 @@
 ---
 title: "Building a Station Clock Around a Sheet of Glass"
 author: "Thomas"
-date: 2026-12-23
+date: 2026-09-24
 image: "static/images/station-clock-cad.png"
 image_alt: "CAD renders of three nested clock axles with toothed pulleys, and of the clock face"
 tags: ["clock", "cad", "3d-printing", "build-log"]
@@ -13,6 +13,8 @@ I am building a station clock, and so far I have bought exactly one part of it: 
 The example I have in mind is the kind of clock made by the German company [Telefonbau und Normalzeit](https://www.telefonbau-und-normalzeit.de/), better known by the TN in its logo: a round black housing, a lit face with heavy black bars for the hours, a spade-shaped hour hand, and a red second hand with a ring on it.
 
 This is a work in progress, and most of it still exists only in CAD.
+
+*The design started in September 2026. The latest drawings are from November 2026.*
 
 ## It is a big clock
 

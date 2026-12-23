@@ -1,7 +1,7 @@
 ---
 title: "A Signal Decoder on a Tiny RISC-V Chip"
 author: "Thomas"
-date: 2026-12-23
+date: 2024-04-19
 image: "static/images/dcc-half-bits.svg"
 image_alt: "Diagram of DCC track signal with short half-bits for a one and long half-bits for a zero"
 tags: ["model-railway", "dcc", "electronics", "risc-v"]
@@ -11,6 +11,8 @@ excerpt: "I designed a board in 2024 that listens to the rails and drives three 
 In a folder last touched in April 2024 I found a finished circuit board design: a decoder that reads commands from the rails of a model railway and lights three signals. The schematic, the layout and the manufacturing files are all there. The firmware was never started.
 
 Now that I am writing [my own train control software](seinhuis-train-control.html), I want something on the track for it to talk to.
+
+*I finished the board design in April 2024. The firmware plan is from November 2026.*
 
 ## What is on the board
 

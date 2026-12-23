@@ -1,7 +1,7 @@
 ---
 title: "My Reflow Oven Could Never Have Switched On"
 author: "Thomas"
-date: 2026-12-23
+date: 2020-10-18
 image: "static/images/reflow-profile.svg"
 image_alt: "Illustrative reflow temperature profile with preheat, soak, reflow and cooling stages"
 tags: ["electronics", "esp32", "embedded", "soldering"]
@@ -13,6 +13,8 @@ In October 2020 I committed the first code for turning a toaster oven into a ref
 It did not link, because two functions were declared and never written. The heater timing was inverted. The emergency-stop flag started out set, so the heater could never have come on at all. That last bug was a blessing, because nothing in the code checked for a broken temperature sensor or limited how hot the oven could get.
 
 I kept the hardware choices and rewrote the firmware from scratch, with Claude.
+
+*The project started in October 2020. The rewrite is from November 2026.*
 
 ## The control part
 

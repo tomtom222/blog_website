@@ -1,7 +1,7 @@
 ---
 title: "Teaching a Pen Plotter to Stop Wandering"
 author: "Thomas"
-date: 2026-12-23
+date: 2020-06-06
 image: "static/images/plotter-game-maps.png"
 image_alt: "Six plotter maps of real places drawn as fantasy map, treasure map, tile map, hex board, raised city and dungeon"
 tags: ["pen-plotter", "generative-art", "python", "algorithms"]
@@ -11,6 +11,8 @@ excerpt: "A portrait needed 124 metres of travel with the pen in the air. Reorde
 I converted a portrait photo to pen strokes for an A4 sheet, and the plotter would have moved 124.2 metres with its pen in the air. After sorting the strokes, that became 2.5 metres. The estimated plot time fell from about 53 minutes to 38.
 
 The plotter is a DIY machine I designed around 2020, with 3D-printed parts and GRBL running on an ESP32. My early software could turn a picture into lines but drew them in whatever order they were generated. Most of a plot would have been spent moving a raised pen, and the project stalled there.
+
+*I designed the plotter in June 2020. The software in this post is from November 2026.*
 
 ## Sorting the strokes
 

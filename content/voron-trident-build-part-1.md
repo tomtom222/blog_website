@@ -1,7 +1,7 @@
 ---
 title: "Building a Voron Trident 350, Part 1: From Brass Inserts to Electronics Bay"
 author: "Thomas"
-date: 2026-12-23
+date: 2025-07-08
 image: "static/images/voron-build-progress.svg"
 image_alt: "Build progress: inserts, frame, rails, motion system, heated bed, skirts and electronics bay done; extruder next"
 tags: ["3d-printing", "voron", "build-log"]
@@ -9,6 +9,8 @@ excerpt: "Eleven steps into a Voron Trident 350 kit: what went smoothly, how lon
 ---
 
 I am building a Voron Trident 350, a 3D printer that arrives as a box of parts. A very large box of parts. This is the log so far, up to the point where the mechanics are mostly done and the electronics are going in.
+
+*The build started in July 2025.*
 
 ## 1. Brass inserts
 

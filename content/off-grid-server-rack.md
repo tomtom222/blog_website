@@ -1,7 +1,7 @@
 ---
 title: "What a 75-Watt Server Rack Teaches You About Living Off-Grid"
 author: "Thomas"
-date: 2026-12-23
+date: 2026-12-14
 image: "static/images/offgrid-battery-vs-grid.svg"
 image_alt: "Bar chart of yearly grid use for three battery sizes and for different amounts of solar"
 tags: ["homelab", "solar", "energy", "simulation"]

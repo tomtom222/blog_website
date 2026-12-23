@@ -1,7 +1,7 @@
 ---
 title: "A Magnetic Wall Mount for a 4-Inch Touch Panel"
 author: "Thomas"
-date: 2026-12-23
+date: 2026-11-28
 image: "static/images/wall-panel-backplate.png"
 image_alt: "Technical drawing of the wall plate and the carrier with magnet, screw and header positions"
 tags: ["home-assistant", "esp32", "3d-printing"]

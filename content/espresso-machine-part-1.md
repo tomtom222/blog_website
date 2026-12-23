@@ -1,7 +1,7 @@
 ---
 title: "Rebuilding My Espresso Machine, Part 1: The Software Came First"
 author: "Thomas"
-date: 2026-12-23
+date: 2025-06-26
 image: "static/images/espresso-ui-overview.png"
 image_alt: "Five screens of the espresso controller interface, with a live pressure graph and the settings"
 tags: ["espresso", "esp32", "embedded"]
@@ -11,6 +11,8 @@ excerpt: "A touch-screen controller for a KitchenAid dual-boiler, written and te
 There is a KitchenAid dual-boiler espresso machine on my bench, and I want to replace its thermostats and switches with a proper controller: PID on both boilers, a pump that follows a pressure profile, and a screen that shows what the shot is doing. I have not taken a single screw out of it yet. The software already works.
 
 Starting with the software means the control logic gets debugged against a simulated boiler, where a mistake costs nothing. The real one runs on mains voltage.
+
+*I made the first feature and parts lists in June 2025. The software is from November 2026.*
 
 ## The controller
 
