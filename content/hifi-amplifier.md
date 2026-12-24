@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "Drawing a 2.1 Amplifier With a Valve Up Front"
 author: "Thomas"
 date: 2019-02-23

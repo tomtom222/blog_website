@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "Moving Kibble With a Printed Screw"
 author: "Thomas"
 date: 2019-07-04

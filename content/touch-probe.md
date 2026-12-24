@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "A Touch Probe That Runs on Anything from 4.5 to 48 Volts"
 author: "Thomas"
 date: 2020-03-19

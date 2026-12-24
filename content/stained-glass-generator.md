@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "Turning a Picture Into a Stained Glass Pattern"
 author: "Thomas"
 date: 2025-11-07

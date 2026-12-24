@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "Two Big Stepper Motors on One Board"
 author: "Thomas"
 date: 2019-11-08

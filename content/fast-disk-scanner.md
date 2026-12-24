@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "Scanning a Whole Drive in Under Two Seconds"
 author: "Thomas"
 date: 2026-12-04

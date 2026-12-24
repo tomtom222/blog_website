@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "Designing a Desk Out of Steel Pipe, Four Times"
 author: "Thomas"
 date: 2020-04-07

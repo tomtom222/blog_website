@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "Eight Thermocouples and Eight Analogue Inputs on One Board"
 author: "Thomas"
 date: 2020-05-31

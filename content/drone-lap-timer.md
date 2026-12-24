@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "A Lap Timer That Listens to Drones"
 author: "Thomas"
 date: 2021-02-13

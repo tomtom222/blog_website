@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "A Recipe Planner That Reads Any Website"
 author: "Thomas"
 date: 2026-08-09
