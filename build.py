@@ -1,3 +1,4 @@
+import hashlib
 import os
 import frontmatter
 import markdown2
@@ -8,6 +9,12 @@ import re
 
 # Configure Jinja2 to look for templates in the templates directory
 env = Environment(loader=FileSystemLoader('templates'))
+
+def version(path):
+    # Goes behind a stylesheet's address, so that a changed file is never served from an old cache
+    return hashlib.sha256(Path(path).read_bytes().replace(b'\r\n', b'\n')).hexdigest()[:8]
+
+env.globals['version'] = version
 
 def read_template(template_name):
     """Read the content of an HTML template file."""
