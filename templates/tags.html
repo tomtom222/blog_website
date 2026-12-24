@@ -20,7 +20,6 @@
             <nav aria-label="Pages">
                 <a href="./index.html">Home</a>
                 <a href="./tags.html" aria-current="page">Tags</a>
-                <a href="./about.html">About</a>
             </nav>
         </div>
     </header>
@@ -28,19 +27,27 @@
     <!-- Main Content -->
     <div class="container">
         <h1 class="mb-4">Tags</h1>
-        {% for tag in tags|sort %}
-        <div class="tag-section" id="{{ tag }}">
-            <h2 class="mb-3">#{{ tag }}</h2>
-            {% for post in tags[tag] %}
-            <article class="blog-post">
-                <h3><a href="{{ post.url }}" class="text-decoration-none">{{ post.title }}</a></h3>
-                <div class="blog-meta">
-                    {{ post.date.strftime('%B %d, %Y') }}
-                </div>
-            </article>
+        <nav class="blog-post tag-index" aria-label="All tags">
+            {% for tag in tags|sort %}
+            <a href="#{{ tag }}" class="tag-link">{{ tag }} <span class="tag-number">{{ tags[tag]|length }}</span></a>
+            {% endfor %}
+        </nav>
+
+        <div class="tag-list">
+            {% for tag in tags|sort %}
+            <section class="tag-entry" id="{{ tag }}">
+                <h2>{{ tag }}</h2>
+                <ul>
+                    {% for post in tags[tag] %}
+                    <li>
+                        <a href="{{ post.url }}">{{ post.title }}</a>
+                        <time datetime="{{ post.date.strftime('%Y-%m-%d') }}">{{ post.date.strftime('%b %d, %Y') }}</time>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
             {% endfor %}
         </div>
-        {% endfor %}
     </div>
 
     <!-- Footer -->

@@ -5,6 +5,8 @@
     --bs-border-color: var(--line);
     --bs-code-color: var(--ink);
     --bs-heading-color: var(--ink);
+    /* A tag link jumps to its tag at once, Bootstrap would glide down the whole page */
+    scroll-behavior: auto;
 }
 
 /* The bar lines up with the page below it */
@@ -37,13 +39,11 @@ footer {
 }
 
 .blog-post h1 a,
-.blog-post h2 a,
-.blog-post h3 a {
+.blog-post h2 a {
     color: var(--ink);
 }
 
-.blog-post h2 a:hover,
-.blog-post h3 a:hover {
+.blog-post h2 a:hover {
     color: var(--accent-strong);
 }
 
@@ -411,3 +411,99 @@ footer {
     }
 }
 
+/* The tags page: all tags on top, then one list, like the index of a book */
+.tag-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tag-index .tag-link {
+    margin: 0;
+    padding: 0.4rem 0.7rem;
+}
+
+.tag-number {
+    margin-left: 0.25rem;
+    font: 0.8125rem var(--mono);
+}
+
+.tag-list {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.tag-entry {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    column-gap: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.tag-entry:first-child {
+    border-top: 0;
+}
+
+/* The tag you came for */
+.tag-entry:target {
+    background-color: var(--accent-soft);
+}
+
+.tag-entry h2 {
+    padding: 0.5rem 0;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.tag-entry ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tag-entry li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+}
+
+.tag-entry li a {
+    padding: 0.5rem 0;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.tag-entry li a:hover {
+    color: var(--accent-strong);
+    text-decoration: underline;
+}
+
+.tag-entry time {
+    color: var(--ink-2);
+    font: 0.8125rem var(--mono);
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .tag-entry {
+        grid-template-columns: 1fr;
+    }
+
+    .tag-entry h2 {
+        padding-bottom: 0;
+    }
+
+    .tag-entry li {
+        flex-direction: column;
+        gap: 0;
+        padding-bottom: 0.5rem;
+    }
+
+    .tag-entry li a {
+        padding-bottom: 0;
+    }
+}
