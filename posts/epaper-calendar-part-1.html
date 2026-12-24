@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0f13">
+    <title>An E-Paper Calendar for the Fridge, Part 1: The Plan - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- The me theme, a copy from the me-theme repo -->
+    <link href="../static/css/me.css?v=892e8626" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css?v=1889ea91" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="board-bar mb-4">
+        <div class="container">
+            <a class="brand" href="../index.html">Tech Blog</a>
+            <nav aria-label="Pages">
+                <a href="../index.html" aria-current="true">Home</a>
+                <a href="../tags.html">Tags</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/epaper-calendar-mockup.png" alt="Mock-up of an e-paper screen with four days of appointments on the left, and dinners and a shopping list on the right" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>An E-Paper Calendar for the Fridge, Part 1: The Plan</h1>
+                    <div class="blog-meta mb-4">
+                        August 19, 2026
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#e-paper" class="tag-link">e-paper</a>
+                            
+                            <a href="../tags.html#esp32" class="tag-link">esp32</a>
+                            
+                            <a href="../tags.html#home-automation" class="tag-link">home-automation</a>
+                            
+                            <a href="../tags.html#hardware" class="tag-link">hardware</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>I want one thing on the fridge that answers two questions: what are we doing this week, and what are we eating?</p>
+
+<p>A tablet could do it, but it needs a cable and it glows all evening. E-paper keeps its picture without using power, and you read it like a printed page. For something that changes a few times a day, that is enough.</p>
+
+<p><em>This is the plan. The picture is a mock-up with made-up appointments, and nothing runs on the real screen yet.</em></p>
+
+<h2>A screen that found me</h2>
+
+<p>In July I had picked a kit with a 13.3 inch colour panel, for about 164 dollars. I hadn't ordered it when a colleague gave me a <a href="https://wiki.seeedstudio.com/getting_started_with_reterminal_e1002/">Seeed reTerminal E1002</a>.</p>
+
+<p>It is a finished device in a metal case, with a 7.3 inch screen that shows six colours: black, white, red, yellow, blue and green. Inside are an ESP32-S3, WiFi and a battery that should last up to three months according to the maker. There are three buttons on it.</p>
+
+<p>Free is a good price, but it did change the plan. The new screen has 800 by 480 pixels, a fifth of what I was drawing for, and it lies on its side. A whole month doesn't fit if you want to read it from across the kitchen. So the left half shows the next few days, and the right half shows dinner and what to buy.</p>
+
+<h2>Fifteen seconds of flashing</h2>
+
+<p>Colour e-paper is slow. This panel takes 15 to 20 seconds to draw a new picture, and it can't refresh just a part of itself.</p>
+
+<p>That decides how you use it. There is no clock on it, because a clock would redraw all day. It wakes up a few times a day, gets a new picture, draws it and goes back to sleep. Every extra refresh also costs battery.</p>
+
+<h2>Who draws the picture?</h2>
+
+<p>I see two ways to do this.</p>
+
+<p>The first is to let the server at home draw everything. The <a href="recipe-planner.html">recipe planner</a> already runs there and knows the dinners and the shopping list. It would make one picture of 800 by 480 in six colours, and the screen would only have to fetch it. Laying out a page is easy on a server and tedious on a microcontroller.</p>
+
+<p>The second is <a href="https://esphome.io/">ESPHome</a>, which ties the screen into Home Assistant. That gives me updates over WiFi and the battery level for free, but I'd have to describe the layout line by line.</p>
+
+<p>I hope to combine them: ESPHome on the device, showing a picture that the server made. Whether that works on this colour panel is the first thing to test.</p>
+
+<h2>Still open</h2>
+
+<ul>
+<li><strong>Which calendar?</strong> Appointments are spread over several accounts, and the screen needs one place to get them from.</li>
+<li><strong>How does it stay on the door?</strong> The device is 53 millimetres deep and made of metal, so it needs strong magnets or a bracket.</li>
+<li><strong>How long does the battery last?</strong> I'll measure that with my own schedule.</li>
+</ul>
+
+<p>Part 2 follows when there is something on the real screen.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none">RSS</a>
+                        <a href="#" class="text-decoration-none">GitHub</a>
+                        <a href="#" class="text-decoration-none">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html> 

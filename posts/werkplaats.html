@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0f13">
+    <title>Werkplaats: A Feature Request Button for Everything I Build - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- The me theme, a copy from the me-theme repo -->
+    <link href="../static/css/me.css?v=892e8626" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css?v=1889ea91" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="board-bar mb-4">
+        <div class="container">
+            <a class="brand" href="../index.html">Tech Blog</a>
+            <nav aria-label="Pages">
+                <a href="../index.html" aria-current="true">Home</a>
+                <a href="../tags.html">Tags</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/werkplaats-board.png" alt="The Werkplaats task board with five columns and example tasks for three products" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>Werkplaats: A Feature Request Button for Everything I Build</h1>
+                    <div class="blog-meta mb-4">
+                        November 25, 2026
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#software" class="tag-link">software</a>
+                            
+                            <a href="../tags.html#rust" class="tag-link">rust</a>
+                            
+                            <a href="../tags.html#self-hosted" class="tag-link">self-hosted</a>
+                            
+                            <a href="../tags.html#web" class="tag-link">web</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>I have more projects than I can keep in my head. Ideas for them come in from everywhere, and I had no single place to put them.</p>
+
+<p>Werkplaats is Dutch for workshop. It is a web page with a task board, plus a "Feature request" button that I can put in anything I build. Press the button, type a message, and it lands in my inbox.</p>
+
+<p>I built it with Claude, and the first version was working the same day. The tasks in the picture are examples.</p>
+
+<h2>Two halves</h2>
+
+<p>The board has five columns: Backlog, Planned, Doing, Review and Done. You drag tasks between them. Nothing new there.</p>
+
+<p>The inbox is why I made it. A request shows which product and version it came from. I can turn it into a new task, add it to an existing one, or dismiss it.</p>
+
+<p>The first product with the button is <a href="seinhuis-train-control.html">Seinhuis</a>, my train control program. Before you send anything, the form shows exactly what will go out: your message, the version, a random number for that installation, and an e-mail address if you want an answer. The number tells me that two requests came from the same copy. It doesn't tell me whose copy it is.</p>
+
+<h2>Two keys</h2>
+
+<p>I also wanted to see the open requests inside my own copy of Seinhuis, without giving everyone else that page.</p>
+
+<p>So every product has two keys. The one in every copy can only send. The other is for my own builds and can read that product's requests. The page that shows them isn't in the normal version at all. We checked the built files to be sure.</p>
+
+<p>A key that ships in every copy isn't a secret, because anyone can dig it out. That is why it can only send, and why there is a limit on how many messages one installation or address may send in an hour.</p>
+
+<h2>Two doors</h2>
+
+<p>The apps have to reach Werkplaats over the internet. The page where I log in doesn't need to be there.</p>
+
+<p>The program therefore opens two ports. One has the board and the login, and stays on my home network. The other only accepts requests and answers my own builds. It has no pages and no login to attack.</p>
+
+<p>All of it is one Rust program with one database file, and the web pages are packed inside.</p>
+
+<h2>Where it stands</h2>
+
+<p>On my own PC the whole route works: a message typed in Seinhuis shows up in the inbox, becomes a task, and can be followed from my own copy. It isn't running on the server yet, so no app that other people have can send anything.</p>
+
+<p>There is no notification when a request arrives, and I can't attach a picture to a task. The next idea is to let an AI agent pick up a task from the board. First I have to decide what it may do there without asking me.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none">RSS</a>
+                        <a href="#" class="text-decoration-none">GitHub</a>
+                        <a href="#" class="text-decoration-none">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html> 

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0f13">
+    <title>PAIOS: A Chat Page for My Own Notes - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- The me theme, a copy from the me-theme repo -->
+    <link href="../static/css/me.css?v=892e8626" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css?v=1889ea91" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="board-bar mb-4">
+        <div class="container">
+            <a class="brand" href="../index.html">Tech Blog</a>
+            <nav aria-label="Pages">
+                <a href="../index.html" aria-current="true">Home</a>
+                <a href="../tags.html">Tags</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/personal-ai-os.svg" alt="Diagram with two agents: a chat agent that may only write to the inbox, and an inbox agent that may write to the wiki" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>PAIOS: A Chat Page for My Own Notes</h1>
+                    <div class="blog-meta mb-4">
+                        November 21, 2026
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#ai" class="tag-link">ai</a>
+                            
+                            <a href="../tags.html#self-hosted" class="tag-link">self-hosted</a>
+                            
+                            <a href="../tags.html#python" class="tag-link">python</a>
+                            
+                            <a href="../tags.html#homelab" class="tag-link">homelab</a>
+                            
+                            <a href="../tags.html#software" class="tag-link">software</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>PAIOS stands for Personal AI OS, which is a big name for a chat page. I type a question on my phone, and an AI agent answers from <a href="second-brain.html">my own notes</a>.</p>
+
+<p>It runs on the server at home, behind a login. I built it with Claude. The first version went live in October, and since 21 November it has a real model behind it.</p>
+
+<h2>First, a chat that says nothing useful</h2>
+
+<p>The first version had no AI in it. The agent repeated whatever I typed.</p>
+
+<p>That was the plan. Between the browser and the answer sit a login, a database, two live streams and an automatic deploy, and I wanted all of that to work before adding something unpredictable. When the real agent came, the page itself didn't have to change.</p>
+
+<p>One stream carries the conversation. The other shows what the system did: which tool it called, and whether that worked. When an answer looks wrong, that is where I can check what it read.</p>
+
+<h2>I built the agents twice</h2>
+
+<p>My first plan was a set of specialists in <a href="https://n8n.io/">n8n</a>, a tool for building automations out of blocks, with a router that picked the right one. I built the router and two of the agents, and then replaced them all before they were ever switched on.</p>
+
+<p>Now there is one <a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a>, an open-source agent from Nous Research. It has a list of tools and chooses for itself, so there is nothing left to route.</p>
+
+<p>The notes sit behind a small service of their own. It searches them by meaning and by word, and it saves each edit as a git commit. That service survived the switch untouched, which convinced me that the tools should be separate from the agent.</p>
+
+<h2>The model doesn't guard the door</h2>
+
+<p>You can tell a model "never delete anything", but that is a request. If it has no tool for deleting, it can't.</p>
+
+<p>So the limits are in the code around it:</p>
+
+<ul>
+<li>The agent has no shell and no access to files on the server. A test stops the deploy if either one is switched on.</li>
+<li>It can only add notes to the inbox folder. The service refuses everything else.</li>
+<li>It has no web access. A web page could contain text that tells the agent to send my notes somewhere, and without the web there is nowhere to send them.</li>
+</ul>
+
+<p>The third one costs something. I can't ask it to look things up. It can save a recipe to the <a href="recipe-planner.html">recipe planner</a>, but only from a link I typed, or one that a separate program found on a few supermarket sites.</p>
+
+<h2>A second agent for the inbox</h2>
+
+<p>When a new note lands in the inbox, a second agent files it into the wiki. It may write there, so it gets a different set of limits. It can add to a page or change one passage, but it has no tool for replacing a whole page. That way it can't lose half a page while fixing a line.</p>
+
+<p>It handles each note once, and every edit is a commit I can undo.</p>
+
+<h2>Where it stands</h2>
+
+<p>The chat works and answers questions from my notes. The inbox agent is running, but at the time of writing it hasn't filed a real note yet, so I don't know how good it is.</p>
+
+<p>There is one compromise. The index of my notes is made at home, but the passages the agent finds go to a hosted model to write the answer. I accepted that. The code to use a model on my own PC whenever it is switched on is written, and I still have to try it.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none">RSS</a>
+                        <a href="#" class="text-decoration-none">GitHub</a>
+                        <a href="#" class="text-decoration-none">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html> 

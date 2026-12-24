@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0f13">
+    <title>A USB Board for 32 Buttons and 10 Dials - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- The me theme, a copy from the me-theme repo -->
+    <link href="../static/css/me.css?v=892e8626" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css?v=1889ea91" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="board-bar mb-4">
+        <div class="container">
+            <a class="brand" href="../index.html">Tech Blog</a>
+            <nav aria-label="Pages">
+                <a href="../index.html" aria-current="true">Home</a>
+                <a href="../tags.html">Tags</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/input-board.png" alt="Render of the InputBoard 10A32D circuit board, with ten analog connectors along the top and four rows of button connectors on the right" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>A USB Board for 32 Buttons and 10 Dials</h1>
+                    <div class="blog-meta mb-4">
+                        August 03, 2017
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#electronics" class="tag-link">electronics</a>
+                            
+                            <a href="../tags.html#pcb" class="tag-link">pcb</a>
+                            
+                            <a href="../tags.html#usb" class="tag-link">usb</a>
+                            
+                            <a href="../tags.html#hardware" class="tag-link">hardware</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>If you build a control panel, you soon have more switches than a microcontroller has pins. This board is my answer to that. It reads 32 buttons and 10 dials, and connects to a computer with one USB cable.</p>
+
+<p><em>This post was written in 2026 from the original design files. The picture is made from the files for the board factory.</em></p>
+
+<h2>What is on it</h2>
+
+<p>The chip is an ATmega32U4, the same one as on an Arduino Leonardo. It has USB built in, so it can present itself to a computer as a keyboard or a game controller without a second chip.</p>
+
+<p>The board is 90 by 42 millimetres, with a mounting hole in each corner. The ten connectors along the top are for analog inputs, such as potentiometers. The four double rows on the right are for the buttons.</p>
+
+<p>There is also a reset button, a connector for programming the chip, a light for power and one for debugging.</p>
+
+<h2>32 buttons on 12 wires</h2>
+
+<p>Giving every button its own pin would take 32 pins, and the chip doesn't have that many. The buttons are therefore wired as a grid of four rows and eight columns. The chip switches on one row at a time and looks at the columns to see which buttons are pressed. Four plus eight is twelve pins.</p>
+
+<p>A plain grid has a known problem. Press three buttons that form the corners of a rectangle, and the fourth corner seems pressed too, because current finds a way back through the other three.</p>
+
+<p>A diode at every button stops that, since current can then flow in only one direction. Those are the small parts in columns next to the button connectors, 32 of them. Keyboards work the same way, and I used the same trick in <a href="custom-keyboards.html">my own keyboards</a>.</p>
+
+<h2>Two versions</h2>
+
+<p>There were two designs. This one is called 10A32D, for 10 analog and 32 digital inputs. The other is the 6A64D, which gives up four dials to make room for 64 buttons.</p>
+
+<p>That swap makes sense when you count pins. Doubling the buttons takes four more rows, so four more pins, and those come from the analog side.</p>
+
+<p>A panel with mostly switches wants the second one. A panel with levers and knobs wants the first.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none">RSS</a>
+                        <a href="#" class="text-decoration-none">GitHub</a>
+                        <a href="#" class="text-decoration-none">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html> 

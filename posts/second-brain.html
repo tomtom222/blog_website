@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0f13">
+    <title>A Second Brain That Files Itself - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- The me theme, a copy from the me-theme repo -->
+    <link href="../static/css/me.css?v=892e8626" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css?v=1889ea91" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="board-bar mb-4">
+        <div class="container">
+            <a class="brand" href="../index.html">Tech Blog</a>
+            <nav aria-label="Pages">
+                <a href="../index.html" aria-current="true">Home</a>
+                <a href="../tags.html">Tags</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/second-brain-flow.svg" alt="Diagram of one raw source becoming a summary page, which updates pages about concepts, things and projects" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>A Second Brain That Files Itself</h1>
+                    <div class="blog-meta mb-4">
+                        July 16, 2026
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#ai" class="tag-link">ai</a>
+                            
+                            <a href="../tags.html#obsidian" class="tag-link">obsidian</a>
+                            
+                            <a href="../tags.html#notes" class="tag-link">notes</a>
+                            
+                            <a href="../tags.html#software" class="tag-link">software</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>I collect links. Pen plotters, model railways, split-flap displays, how to cut a vinyl record. A bookmark tells me where something was, but not why I saved it.</p>
+
+<p>They now live in what people call a second brain. Mine is a folder of text files that I open in <a href="https://obsidian.md/">Obsidian</a>, and the unusual part is that I hardly write in it myself. Claude maintains it.</p>
+
+<p><em>I started it on 16 July 2026. The numbers below are from December.</em></p>
+
+<h2>The idea</h2>
+
+<p>The setup follows a pattern Andrej Karpathy described as an <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">LLM wiki</a>. I pick the sources and ask the questions. The model does the work that makes people give up on a wiki: summarising, linking pages together and keeping them up to date.</p>
+
+<p>There are four main folders:</p>
+
+<ul>
+<li><strong>Raw</strong> holds the sources, saved as I found them. They are never edited.</li>
+<li><strong>Wiki</strong> holds the pages the model writes: one summary per source, plus pages about concepts and things.</li>
+<li><strong>Projects</strong> has a page for each thing I'm building or thinking about.</li>
+<li><strong>Inbox</strong> is for quick notes that still have to be filed.</li>
+</ul>
+
+<p>When I add a source, the model writes the summary and then goes through every page the source touches. An article about plotting may change the page on route planning as well as the page on drawing with a single line.</p>
+
+<h2>The rule book</h2>
+
+<p>The whole system is one page of instructions at the top of the folder. It tells the model where things go and what it may not do. These rules matter most:</p>
+
+<ul>
+<li>Never invent facts. Anything without a source is marked as unverified.</li>
+<li>Never edit a raw source.</li>
+<li>Never delete a page without asking. Mark it as outdated and link to the new one.</li>
+<li>Write real dates. "Last week" means nothing a year later.</li>
+</ul>
+
+<p>Every change is saved in git straight away with a short message, so I can see what changed and undo it.</p>
+
+<h2>What it turned into</h2>
+
+<p>By December it held about forty sources. The project pages have grown much faster. The page for this <a href="mail-client-lines.html">mail program</a> alone is longer than any of the articles I saved.</p>
+
+<p>That is because the pages record decisions. When I come back to the <a href="off-grid-server-rack.html">server rack</a> after a month, the page says which battery I chose, why, and what is still open. Claude reads the same page before it starts, so I don't have to explain the project again.</p>
+
+<p>Most posts on this blog began there too. The project page supplied the dates and the numbers, including the parts that didn't work.</p>
+
+<h2>The weak spots</h2>
+
+<p>The model writes confidently, also when it is wrong. The "unverified" marks help, but only if I read them.</p>
+
+<p>It also writes a lot. The log of changes is over 200 kilobytes, and nobody is ever going to read that from start to finish.</p>
+
+<p>And it only worked at my desk. To ask it something from my phone I needed a chat page, which became <a href="personal-ai-os.html">a project of its own</a>.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none">RSS</a>
+                        <a href="#" class="text-decoration-none">GitHub</a>
+                        <a href="#" class="text-decoration-none">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html> 
