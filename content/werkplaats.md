@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "Werkplaats: A Feature Request Button for Everything I Build"
 author: "Thomas"
 date: 2026-11-25

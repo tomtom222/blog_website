@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "A USB Board for 32 Buttons and 10 Dials"
 author: "Thomas"
 date: 2017-08-03
