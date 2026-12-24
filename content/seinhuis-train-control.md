@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "Seinhuis: Writing My Own Train Control Software"
 author: "Thomas"
 date: 2026-11-21
