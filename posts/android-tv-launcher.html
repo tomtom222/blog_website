@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Replacing the Home Screen on My TV - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/tv-launcher-layout.svg" alt="Sketch of the TV home screen: selected title on top, rows of films and apps below" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>Replacing the Home Screen on My TV</h1>
+                    <div class="blog-meta mb-4">
+                        November 28, 2026
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#software" class="tag-link">software</a>
+                            
+                            <a href="../tags.html#android" class="tag-link">android</a>
+                            
+                            <a href="../tags.html#kotlin" class="tag-link">kotlin</a>
+                            
+                            <a href="../tags.html#self-hosted" class="tag-link">self-hosted</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>The home screen of a smart TV is an advertising space that also starts apps. I wanted one that shows two things: what I was watching and the apps I use.</p>
+
+<p>On Android TV the home screen is an ordinary app, so you can write your own. I did that at the end of November 2026, in Kotlin, with Claude.</p>
+
+<h2>What is on it</h2>
+
+<p>At the top is the selected title, with its artwork, a short description and how many minutes are left. Below that are three rows:</p>
+
+<ol>
+<li>Continue watching</li>
+<li>New films</li>
+<li>New television</li>
+</ol>
+
+<p>They come from <a href="https://jellyfin.org">Jellyfin</a>, the open-source media server I run at home. The apps have a row of their own. You can hide apps and change their order, and Settings is always the last tile.</p>
+
+<p>If the server is switched off, the launcher keeps showing what it had. A home screen should never greet you with an error message.</p>
+
+<h2>Logging in without a keyboard</h2>
+
+<p>Typing a password with a remote control is awful. Jellyfin has a good answer, called Quick Connect. The TV shows a short code, you enter it on your phone where you are already logged in, and the TV is connected.</p>
+
+<p>You don't even have to type the address of the server. The launcher calls out on the home network, "who is JellyfinServer?", and the server answers. That is literally the message it sends.</p>
+
+<h2>Making cheap hardware look good</h2>
+
+<p>The processors in TVs are slow, and a blurred full-screen background is a lot of work for them. The trick is to cheat. The launcher shrinks the artwork to 96 by 54 pixels, blurs that and stretches it over the whole screen. A blurry picture has no detail to lose, so nobody can tell.</p>
+
+<p>The selected card grows a little and the others are slightly darkened. From the couch you need to see where you are at a glance.</p>
+
+<h2>Small things you only notice on a TV</h2>
+
+<p>The back button does nothing. On a phone it takes you to the previous screen, but there is nothing behind a home screen, and leaving it would show an empty one.</p>
+
+<p>Pressing Home while you are already there jumps to the first title. You press that button when you are lost, so it should always bring you to the same place.</p>
+
+<p>The app has one job left to prove, and that is being used every evening by people who didn't write it.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

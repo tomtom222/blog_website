@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="static/css/style.css" rel="stylesheet">
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="ccf61e6a-da8f-4df3-9bb5-42d0cec6f793"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="./index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="./index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <!-- Blog Posts -->
+            <div class="col-lg-8">
+                
+                <article class="blog-post">
+                    <div class="img-container">
+                        <img src="static/images/espresso-ui-overview.png" alt="Five screens of the espresso controller interface, with a live pressure graph and the settings" class="blog-post-image" loading="lazy" style="max-width: 80%;">
+                    </div>
+                    <h2><a href="posts/espresso-machine-part-1.html" class="text-decoration-none text-light">Rebuilding My Espresso Machine, Part 1: The Software Came First</a></h2>
+                    <div class="blog-meta mb-3">
+                        <span>June 26, 2025</span>
+                        
+                        <span class="ms-3">
+                            
+                            <a href="tags.html#espresso" class="tag-link">espresso</a>
+                            
+                            <a href="tags.html#esp32" class="tag-link">esp32</a>
+                            
+                            <a href="tags.html#embedded" class="tag-link">embedded</a>
+                            
+                        </span>
+                        
+                    </div>
+                    <div class="post-preview">
+                        <p>There is a KitchenAid dual-boiler espresso machine on my bench, and I want to replace its thermostats and switches with a proper controller: PID on both boilers, a pump that follows a pressure profile, and a screen that shows what the shot is doing. I have not taken a single...</p>
+                    </div>
+                    <a href="posts/espresso-machine-part-1.html" class="read-more">Read More →</a>
+                </article>
+                
+                <article class="blog-post">
+                    <div class="img-container">
+                        <img src="static/images/dcc-half-bits.svg" alt="Diagram of DCC track signal with short half-bits for a one and long half-bits for a zero" class="blog-post-image" loading="lazy" style="max-width: 80%;">
+                    </div>
+                    <h2><a href="posts/dcc-signal-decoder.html" class="text-decoration-none text-light">A Signal Decoder on a Tiny RISC-V Chip</a></h2>
+                    <div class="blog-meta mb-3">
+                        <span>April 19, 2024</span>
+                        
+                        <span class="ms-3">
+                            
+                            <a href="tags.html#model-railway" class="tag-link">model-railway</a>
+                            
+                            <a href="tags.html#dcc" class="tag-link">dcc</a>
+                            
+                            <a href="tags.html#electronics" class="tag-link">electronics</a>
+                            
+                            <a href="tags.html#risc-v" class="tag-link">risc-v</a>
+                            
+                        </span>
+                        
+                    </div>
+                    <div class="post-preview">
+                        <p>In a folder last touched in April 2024 I found a finished circuit board design: a decoder that reads commands from the rails of a model railway and lights three signals. The schematic, the layout and the manufacturing files are all there. The firmware was never started. Now that I...</p>
+                    </div>
+                    <a href="posts/dcc-signal-decoder.html" class="read-more">Read More →</a>
+                </article>
+                
+                <article class="blog-post">
+                    <div class="img-container">
+                        <img src="static/images/g1000-frame.png" alt="Hand-traced outline of an LCD panel next to the 3D model of the display frame" class="blog-post-image" loading="lazy" style="max-width: 80%;">
+                    </div>
+                    <h2><a href="posts/g1000-bezel.html" class="text-decoration-none text-light">Starting a G1000 Cockpit Panel With a Pen and a Scanner</a></h2>
+                    <div class="blog-meta mb-3">
+                        <span>April 18, 2022</span>
+                        
+                        <span class="ms-3">
+                            
+                            <a href="tags.html#flight-sim" class="tag-link">flight-sim</a>
+                            
+                            <a href="tags.html#cad" class="tag-link">cad</a>
+                            
+                            <a href="tags.html#aviation" class="tag-link">aviation</a>
+                            
+                        </span>
+                        
+                    </div>
+                    <div class="post-preview">
+                        <p>The Garmin G1000 is the pair of big screens you find in many modern small aircraft. It replaces most of the round dials with one display, surrounded by a frame full of buttons and knobs. For my home flight simulator I want one I can touch, and in April 2022...</p>
+                    </div>
+                    <a href="posts/g1000-bezel.html" class="read-more">Read More →</a>
+                </article>
+                
+                <article class="blog-post">
+                    <div class="img-container">
+                        <img src="static/images/drone-timer.jpg" alt="Two assembled black lap timer boards with an ESP32 and a video receiver module" class="blog-post-image" loading="lazy" style="max-width: 80%;">
+                    </div>
+                    <h2><a href="posts/drone-lap-timer.html" class="text-decoration-none text-light">A Lap Timer That Listens to Drones</a></h2>
+                    <div class="blog-meta mb-3">
+                        <span>February 13, 2021</span>
+                        
+                        <span class="ms-3">
+                            
+                            <a href="tags.html#electronics" class="tag-link">electronics</a>
+                            
+                            <a href="tags.html#pcb" class="tag-link">pcb</a>
+                            
+                            <a href="tags.html#esp32" class="tag-link">esp32</a>
+                            
+                            <a href="tags.html#drones" class="tag-link">drones</a>
+                            
+                        </span>
+                        
+                    </div>
+                    <div class="post-preview">
+                        <p>Timing a race car is easy: put a beam across the finish line. A racing drone passes that line at high speed, at any height, and never in the same place twice. Drones do carry something useful, though. Every pilot flies on a live video signal that the drone sends...</p>
+                    </div>
+                    <a href="posts/drone-lap-timer.html" class="read-more">Read More →</a>
+                </article>
+                
+                <article class="blog-post">
+                    <div class="img-container">
+                        <img src="static/images/reflow-profile.svg" alt="Illustrative reflow temperature profile with preheat, soak, reflow and cooling stages" class="blog-post-image" loading="lazy" style="max-width: 80%;">
+                    </div>
+                    <h2><a href="posts/reflow-oven-rewrite.html" class="text-decoration-none text-light">My Reflow Oven Could Never Have Switched On</a></h2>
+                    <div class="blog-meta mb-3">
+                        <span>October 18, 2020</span>
+                        
+                        <span class="ms-3">
+                            
+                            <a href="tags.html#electronics" class="tag-link">electronics</a>
+                            
+                            <a href="tags.html#esp32" class="tag-link">esp32</a>
+                            
+                            <a href="tags.html#embedded" class="tag-link">embedded</a>
+                            
+                            <a href="tags.html#soldering" class="tag-link">soldering</a>
+                            
+                        </span>
+                        
+                    </div>
+                    <div class="post-preview">
+                        <p>In October 2020 I committed the first code for turning a toaster oven into a reflow oven: a machine that solders a whole circuit board at once by heating it along a precise temperature curve. I made two commits and moved on. Six years later I opened the code again...</p>
+                    </div>
+                    <a href="posts/reflow-oven-rewrite.html" class="read-more">Read More →</a>
+                </article>
+                
+
+                
+                <!-- Pagination -->
+                <nav aria-label="Blog navigation">
+                    <ul class="pagination justify-content-center">
+                        <!-- Previous page -->
+                        <li class="page-item ">
+                            
+                            <a class="page-link" href="page2.html">Previous</a>
+                            
+                        </li>
+
+                        <!-- Page numbers -->
+                        
+                        <li class="page-item ">
+                            
+                            <a class="page-link" href="index.html">1</a>
+                            
+                        </li>
+                        
+                        <li class="page-item ">
+                            
+                            <a class="page-link" href="page2.html">2</a>
+                            
+                        </li>
+                        
+                        <li class="page-item active">
+                            
+                            <span class="page-link">3</span>
+                            
+                        </li>
+                        
+                        <li class="page-item ">
+                            
+                            <a class="page-link" href="page4.html">4</a>
+                            
+                        </li>
+                        
+                        <li class="page-item ">
+                            
+                            <a class="page-link" href="page5.html">5</a>
+                            
+                        </li>
+                        
+
+                        <!-- Next page -->
+                        <li class="page-item ">
+                            
+                            <a class="page-link" href="page4.html">Next</a>
+                            
+                        </li>
+                    </ul>
+                </nav>
+                
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- About -->
+                <div class="sidebar">
+                    <h5 class="mb-3">About This Blog</h5>
+                    <p>A digital garden where I explore the intersections of technology, creativity, and everyday life.</p>
+                    <p>You'll find a mix of:</p>
+                    <ul class="about-list">
+                        <li>Technical deep dives</li>
+                        <li>Curious experiments</li>
+                        <li>Travel diaries</li>
+                        <li>And more!</li>
+                    </ul>
+                    <p>Not a guidebook, but a chronicle of the life of a 30 something year old software developer with a wide variety of interests.</p>
+                    <div class="d-flex gap-3 mt-2">
+                        <a href="https://github.com/yourusername" class="text-decoration-none text-light">GitHub</a>
+                        <a href="https://linkedin.com/in/yourhandle" class="text-decoration-none text-light">LinkedIn</a>
+                    </div>
+                </div>
+                <!-- Timeline -->
+                <div class="sidebar mt-4">
+                    <h5 class="mb-3">Timeline</h5>
+                    <div class="timeline">
+                        
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                            
+                        
+                            
+                            
+                            
+                        
+                            
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                            
+                            
+                                
+                            
+                            
+                        
+                        
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Sep 2026
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/station-clock-part-1.html">Building a Station Clock Around a Sheet of Glass</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Oct 2020
+                                <span class="timeline-month-count">(2)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/reflow-oven-rewrite.html">My Reflow Oven Could Never Have Switched On</a>
+                                </div>
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/custom-keyboards.html">Three Years of Designing My Own Keyboards</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Nov 2026
+                                <span class="timeline-month-count">(2)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/android-tv-launcher.html">Replacing the Home Screen on My TV</a>
+                                </div>
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/seinhuis-train-control.html">Seinhuis: Writing My Own Train Control Software</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Nov 2025
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/stained-glass-generator.html">Turning a Picture Into a Stained Glass Pattern</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Nov 2019
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/dual-stepper-driver.html">Two Big Stepper Motors on One Board</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                May 2020
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/thermocouple-logger.html">Eight Thermocouples and Eight Analogue Inputs on One Board</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Mar 2020
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/touch-probe.html">A Touch Probe That Runs on Anything from 4.5 to 48 Volts</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Jun 2025
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/espresso-machine-part-1.html">Rebuilding My Espresso Machine, Part 1: The Software Came First</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Jun 2020
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/pen-plotter-hatchplot.html">Teaching a Pen Plotter to Stop Wandering</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Jun 2016
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/diy-3d-printer.html">Not Pretty, but It Works: My First 3D Printer</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Jul 2025
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/voron-trident-build-part-1.html">Building a Voron Trident 350, Part 1: From Brass Inserts to Electronics Bay</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Jul 2019
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/kibble-feeder.html">Moving Kibble With a Printed Screw</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Feb 2021
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/drone-lap-timer.html">A Lap Timer That Listens to Drones</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Feb 2019
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/hifi-amplifier.html">Drawing a 2.1 Amplifier With a Valve Up Front</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Dec 2026
+                                <span class="timeline-month-count">(4)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/off-grid-server-rack.html">What a 75-Watt Server Rack Teaches You About Living Off-Grid</a>
+                                </div>
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/mail-client-lines.html">I Built My Own Mail Client, and Every Account Is a Line</a>
+                                </div>
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/offline-lithophane-generator.html">A Lithophane Generator That Never Uploads Your Photos</a>
+                                </div>
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/fast-disk-scanner.html">Scanning a Whole Drive in Under Two Seconds</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Aug 2026
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/recipe-planner.html">A Recipe Planner That Reads Any Website</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Apr 2024
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/dcc-signal-decoder.html">A Signal Decoder on a Tiny RISC-V Chip</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Apr 2022
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/g1000-bezel.html">Starting a G1000 Cockpit Panel With a Pen and a Scanner</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Apr 2020
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/pipe-desk.html">Designing a Desk Out of Steel Pipe, Four Times</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-month">
+                            <div class="timeline-month-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                Apr 2012
+                                <span class="timeline-month-count">(1)</span>
+                            </div>
+                            <div class="timeline-month-posts">
+                                
+                                <div class="timeline-post">
+                                    <a href="posts/motion-simulator.html">Building a Motion Platform for My Aviation Degree</a>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+                <!-- Tags -->
+                <div class="sidebar mt-4">
+                    <h5 class="mb-3">Popular Tags</h5>
+                    <div class="tags-container">
+                        
+                        
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                        
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                
+                            
+                        
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                    
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                        
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                                
+                                
+                            
+                        
+                        
+                        
+                        
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                            
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        <div class="tag-group">
+                            <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                electronics <span class="tag-count">(8)</span>
+                            </div>
+                            <div class="tag-posts">
+                                
+                                <div class="tag-post">
+                                    <a href="posts/dcc-signal-decoder.html">A Signal Decoder on a Tiny RISC-V Chip</a>
+                                    <span class="tag-post-date">Apr 19, 2024</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/drone-lap-timer.html">A Lap Timer That Listens to Drones</a>
+                                    <span class="tag-post-date">Feb 13, 2021</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/reflow-oven-rewrite.html">My Reflow Oven Could Never Have Switched On</a>
+                                    <span class="tag-post-date">Oct 18, 2020</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/custom-keyboards.html">Three Years of Designing My Own Keyboards</a>
+                                    <span class="tag-post-date">Oct 13, 2020</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/thermocouple-logger.html">Eight Thermocouples and Eight Analogue Inputs on One Board</a>
+                                    <span class="tag-post-date">May 31, 2020</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/touch-probe.html">A Touch Probe That Runs on Anything from 4.5 to 48 Volts</a>
+                                    <span class="tag-post-date">Mar 19, 2020</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/dual-stepper-driver.html">Two Big Stepper Motors on One Board</a>
+                                    <span class="tag-post-date">Nov 08, 2019</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/hifi-amplifier.html">Drawing a 2.1 Amplifier With a Valve Up Front</a>
+                                    <span class="tag-post-date">Feb 23, 2019</span>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="tag-group">
+                            <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                software <span class="tag-count">(7)</span>
+                            </div>
+                            <div class="tag-posts">
+                                
+                                <div class="tag-post">
+                                    <a href="posts/mail-client-lines.html">I Built My Own Mail Client, and Every Account Is a Line</a>
+                                    <span class="tag-post-date">Dec 06, 2026</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/fast-disk-scanner.html">Scanning a Whole Drive in Under Two Seconds</a>
+                                    <span class="tag-post-date">Dec 04, 2026</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/android-tv-launcher.html">Replacing the Home Screen on My TV</a>
+                                    <span class="tag-post-date">Nov 28, 2026</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/seinhuis-train-control.html">Seinhuis: Writing My Own Train Control Software</a>
+                                    <span class="tag-post-date">Nov 21, 2026</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/recipe-planner.html">A Recipe Planner That Reads Any Website</a>
+                                    <span class="tag-post-date">Aug 09, 2026</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/stained-glass-generator.html">Turning a Picture Into a Stained Glass Pattern</a>
+                                    <span class="tag-post-date">Nov 07, 2025</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/motion-simulator.html">Building a Motion Platform for My Aviation Degree</a>
+                                    <span class="tag-post-date">Apr 30, 2012</span>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="tag-group">
+                            <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                pcb <span class="tag-count">(6)</span>
+                            </div>
+                            <div class="tag-posts">
+                                
+                                <div class="tag-post">
+                                    <a href="posts/drone-lap-timer.html">A Lap Timer That Listens to Drones</a>
+                                    <span class="tag-post-date">Feb 13, 2021</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/custom-keyboards.html">Three Years of Designing My Own Keyboards</a>
+                                    <span class="tag-post-date">Oct 13, 2020</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/thermocouple-logger.html">Eight Thermocouples and Eight Analogue Inputs on One Board</a>
+                                    <span class="tag-post-date">May 31, 2020</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/touch-probe.html">A Touch Probe That Runs on Anything from 4.5 to 48 Volts</a>
+                                    <span class="tag-post-date">Mar 19, 2020</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/dual-stepper-driver.html">Two Big Stepper Motors on One Board</a>
+                                    <span class="tag-post-date">Nov 08, 2019</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/hifi-amplifier.html">Drawing a 2.1 Amplifier With a Valve Up Front</a>
+                                    <span class="tag-post-date">Feb 23, 2019</span>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="tag-group">
+                            <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                3d-printing <span class="tag-count">(5)</span>
+                            </div>
+                            <div class="tag-posts">
+                                
+                                <div class="tag-post">
+                                    <a href="posts/offline-lithophane-generator.html">A Lithophane Generator That Never Uploads Your Photos</a>
+                                    <span class="tag-post-date">Dec 05, 2026</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/station-clock-part-1.html">Building a Station Clock Around a Sheet of Glass</a>
+                                    <span class="tag-post-date">Sep 24, 2026</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/voron-trident-build-part-1.html">Building a Voron Trident 350, Part 1: From Brass Inserts to Electronics Bay</a>
+                                    <span class="tag-post-date">Jul 08, 2025</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/kibble-feeder.html">Moving Kibble With a Printed Screw</a>
+                                    <span class="tag-post-date">Jul 04, 2019</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/diy-3d-printer.html">Not Pretty, but It Works: My First 3D Printer</a>
+                                    <span class="tag-post-date">Jun 30, 2016</span>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="tag-group">
+                            <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                esp32 <span class="tag-count">(5)</span>
+                            </div>
+                            <div class="tag-posts">
+                                
+                                <div class="tag-post">
+                                    <a href="posts/espresso-machine-part-1.html">Rebuilding My Espresso Machine, Part 1: The Software Came First</a>
+                                    <span class="tag-post-date">Jun 26, 2025</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/drone-lap-timer.html">A Lap Timer That Listens to Drones</a>
+                                    <span class="tag-post-date">Feb 13, 2021</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/reflow-oven-rewrite.html">My Reflow Oven Could Never Have Switched On</a>
+                                    <span class="tag-post-date">Oct 18, 2020</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/dual-stepper-driver.html">Two Big Stepper Motors on One Board</a>
+                                    <span class="tag-post-date">Nov 08, 2019</span>
+                                </div>
+                                
+                                <div class="tag-post">
+                                    <a href="posts/kibble-feeder.html">Moving Kibble With a Printed Screw</a>
+                                    <span class="tag-post-date">Jul 04, 2019</span>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        
+                        
+                        
+                        <div class="view-all-tags">
+                            <a href="#" onclick="document.querySelector('.all-tags-container').classList.toggle('hidden'); this.textContent = this.textContent.includes('All') ? 'Show Less' : 'View All Tags'; return false;">
+                                View All Tags (38 more)
+                            </a>
+                            <div class="all-tags-container hidden">
+                                
+                                    
+                                
+                                    
+                                
+                                    
+                                
+                                    
+                                
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            altium <span class="tag-count">(5)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/custom-keyboards.html">Three Years of Designing My Own Keyboards</a>
+                                                <span class="tag-post-date">Oct 13, 2020</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/thermocouple-logger.html">Eight Thermocouples and Eight Analogue Inputs on One Board</a>
+                                                <span class="tag-post-date">May 31, 2020</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/touch-probe.html">A Touch Probe That Runs on Anything from 4.5 to 48 Volts</a>
+                                                <span class="tag-post-date">Mar 19, 2020</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/dual-stepper-driver.html">Two Big Stepper Motors on One Board</a>
+                                                <span class="tag-post-date">Nov 08, 2019</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/hifi-amplifier.html">Drawing a 2.1 Amplifier With a Valve Up Front</a>
+                                                <span class="tag-post-date">Feb 23, 2019</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            cad <span class="tag-count">(4)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/station-clock-part-1.html">Building a Station Clock Around a Sheet of Glass</a>
+                                                <span class="tag-post-date">Sep 24, 2026</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/g1000-bezel.html">Starting a G1000 Cockpit Panel With a Pen and a Scanner</a>
+                                                <span class="tag-post-date">Apr 18, 2022</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/pipe-desk.html">Designing a Desk Out of Steel Pipe, Four Times</a>
+                                                <span class="tag-post-date">Apr 07, 2020</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/diy-3d-printer.html">Not Pretty, but It Works: My First 3D Printer</a>
+                                                <span class="tag-post-date">Jun 30, 2016</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            making <span class="tag-count">(4)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/stained-glass-generator.html">Turning a Picture Into a Stained Glass Pattern</a>
+                                                <span class="tag-post-date">Nov 07, 2025</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/pipe-desk.html">Designing a Desk Out of Steel Pipe, Four Times</a>
+                                                <span class="tag-post-date">Apr 07, 2020</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/diy-3d-printer.html">Not Pretty, but It Works: My First 3D Printer</a>
+                                                <span class="tag-post-date">Jun 30, 2016</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/motion-simulator.html">Building a Motion Platform for My Aviation Degree</a>
+                                                <span class="tag-post-date">Apr 30, 2012</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            embedded <span class="tag-count">(4)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/espresso-machine-part-1.html">Rebuilding My Espresso Machine, Part 1: The Software Came First</a>
+                                                <span class="tag-post-date">Jun 26, 2025</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/reflow-oven-rewrite.html">My Reflow Oven Could Never Have Switched On</a>
+                                                <span class="tag-post-date">Oct 18, 2020</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/thermocouple-logger.html">Eight Thermocouples and Eight Analogue Inputs on One Board</a>
+                                                <span class="tag-post-date">May 31, 2020</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/kibble-feeder.html">Moving Kibble With a Printed Screw</a>
+                                                <span class="tag-post-date">Jul 04, 2019</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            python <span class="tag-count">(3)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/recipe-planner.html">A Recipe Planner That Reads Any Website</a>
+                                                <span class="tag-post-date">Aug 09, 2026</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/stained-glass-generator.html">Turning a Picture Into a Stained Glass Pattern</a>
+                                                <span class="tag-post-date">Nov 07, 2025</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/pen-plotter-hatchplot.html">Teaching a Pen Plotter to Stop Wandering</a>
+                                                <span class="tag-post-date">Jun 06, 2020</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            android <span class="tag-count">(2)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/mail-client-lines.html">I Built My Own Mail Client, and Every Account Is a Line</a>
+                                                <span class="tag-post-date">Dec 06, 2026</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/android-tv-launcher.html">Replacing the Home Screen on My TV</a>
+                                                <span class="tag-post-date">Nov 28, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            rust <span class="tag-count">(2)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/fast-disk-scanner.html">Scanning a Whole Drive in Under Two Seconds</a>
+                                                <span class="tag-post-date">Dec 04, 2026</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/seinhuis-train-control.html">Seinhuis: Writing My Own Train Control Software</a>
+                                                <span class="tag-post-date">Nov 21, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            self-hosted <span class="tag-count">(2)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/android-tv-launcher.html">Replacing the Home Screen on My TV</a>
+                                                <span class="tag-post-date">Nov 28, 2026</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/recipe-planner.html">A Recipe Planner That Reads Any Website</a>
+                                                <span class="tag-post-date">Aug 09, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            model-railway <span class="tag-count">(2)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/seinhuis-train-control.html">Seinhuis: Writing My Own Train Control Software</a>
+                                                <span class="tag-post-date">Nov 21, 2026</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/dcc-signal-decoder.html">A Signal Decoder on a Tiny RISC-V Chip</a>
+                                                <span class="tag-post-date">Apr 19, 2024</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            dcc <span class="tag-count">(2)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/seinhuis-train-control.html">Seinhuis: Writing My Own Train Control Software</a>
+                                                <span class="tag-post-date">Nov 21, 2026</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/dcc-signal-decoder.html">A Signal Decoder on a Tiny RISC-V Chip</a>
+                                                <span class="tag-post-date">Apr 19, 2024</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            build-log <span class="tag-count">(2)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/station-clock-part-1.html">Building a Station Clock Around a Sheet of Glass</a>
+                                                <span class="tag-post-date">Sep 24, 2026</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/voron-trident-build-part-1.html">Building a Voron Trident 350, Part 1: From Brass Inserts to Electronics Bay</a>
+                                                <span class="tag-post-date">Jul 08, 2025</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            flight-sim <span class="tag-count">(2)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/g1000-bezel.html">Starting a G1000 Cockpit Panel With a Pen and a Scanner</a>
+                                                <span class="tag-post-date">Apr 18, 2022</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/motion-simulator.html">Building a Motion Platform for My Aviation Degree</a>
+                                                <span class="tag-post-date">Apr 30, 2012</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            aviation <span class="tag-count">(2)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/g1000-bezel.html">Starting a G1000 Cockpit Panel With a Pen and a Scanner</a>
+                                                <span class="tag-post-date">Apr 18, 2022</span>
+                                            </div>
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/motion-simulator.html">Building a Motion Platform for My Aviation Degree</a>
+                                                <span class="tag-post-date">Apr 30, 2012</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            homelab <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/off-grid-server-rack.html">What a 75-Watt Server Rack Teaches You About Living Off-Grid</a>
+                                                <span class="tag-post-date">Dec 14, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            solar <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/off-grid-server-rack.html">What a 75-Watt Server Rack Teaches You About Living Off-Grid</a>
+                                                <span class="tag-post-date">Dec 14, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            energy <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/off-grid-server-rack.html">What a 75-Watt Server Rack Teaches You About Living Off-Grid</a>
+                                                <span class="tag-post-date">Dec 14, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            simulation <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/off-grid-server-rack.html">What a 75-Watt Server Rack Teaches You About Living Off-Grid</a>
+                                                <span class="tag-post-date">Dec 14, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            dotnet <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/mail-client-lines.html">I Built My Own Mail Client, and Every Account Is a Line</a>
+                                                <span class="tag-post-date">Dec 06, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            design <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/mail-client-lines.html">I Built My Own Mail Client, and Every Account Is a Line</a>
+                                                <span class="tag-post-date">Dec 06, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            privacy <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/offline-lithophane-generator.html">A Lithophane Generator That Never Uploads Your Photos</a>
+                                                <span class="tag-post-date">Dec 05, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            javascript <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/offline-lithophane-generator.html">A Lithophane Generator That Never Uploads Your Photos</a>
+                                                <span class="tag-post-date">Dec 05, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            windows <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/fast-disk-scanner.html">Scanning a Whole Drive in Under Two Seconds</a>
+                                                <span class="tag-post-date">Dec 04, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            kotlin <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/android-tv-launcher.html">Replacing the Home Screen on My TV</a>
+                                                <span class="tag-post-date">Nov 28, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            clock <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/station-clock-part-1.html">Building a Station Clock Around a Sheet of Glass</a>
+                                                <span class="tag-post-date">Sep 24, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            ai <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/recipe-planner.html">A Recipe Planner That Reads Any Website</a>
+                                                <span class="tag-post-date">Aug 09, 2026</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            voron <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/voron-trident-build-part-1.html">Building a Voron Trident 350, Part 1: From Brass Inserts to Electronics Bay</a>
+                                                <span class="tag-post-date">Jul 08, 2025</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            espresso <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/espresso-machine-part-1.html">Rebuilding My Espresso Machine, Part 1: The Software Came First</a>
+                                                <span class="tag-post-date">Jun 26, 2025</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            risc-v <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/dcc-signal-decoder.html">A Signal Decoder on a Tiny RISC-V Chip</a>
+                                                <span class="tag-post-date">Apr 19, 2024</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            drones <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/drone-lap-timer.html">A Lap Timer That Listens to Drones</a>
+                                                <span class="tag-post-date">Feb 13, 2021</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            soldering <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/reflow-oven-rewrite.html">My Reflow Oven Could Never Have Switched On</a>
+                                                <span class="tag-post-date">Oct 18, 2020</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            keyboards <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/custom-keyboards.html">Three Years of Designing My Own Keyboards</a>
+                                                <span class="tag-post-date">Oct 13, 2020</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            pen-plotter <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/pen-plotter-hatchplot.html">Teaching a Pen Plotter to Stop Wandering</a>
+                                                <span class="tag-post-date">Jun 06, 2020</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            generative-art <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/pen-plotter-hatchplot.html">Teaching a Pen Plotter to Stop Wandering</a>
+                                                <span class="tag-post-date">Jun 06, 2020</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            algorithms <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/pen-plotter-hatchplot.html">Teaching a Pen Plotter to Stop Wandering</a>
+                                                <span class="tag-post-date">Jun 06, 2020</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            furniture <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/pipe-desk.html">Designing a Desk Out of Steel Pipe, Four Times</a>
+                                                <span class="tag-post-date">Apr 07, 2020</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            cnc <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/touch-probe.html">A Touch Probe That Runs on Anything from 4.5 to 48 Volts</a>
+                                                <span class="tag-post-date">Mar 19, 2020</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            pets <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/kibble-feeder.html">Moving Kibble With a Printed Screw</a>
+                                                <span class="tag-post-date">Jul 04, 2019</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    
+                                    <div class="tag-group">
+                                        <div class="tag-header" onclick="this.parentNode.classList.toggle('expanded')">
+                                            audio <span class="tag-count">(1)</span>
+                                        </div>
+                                        <div class="tag-posts">
+                                            
+                                            <div class="tag-post">
+                                                <a href="posts/hifi-amplifier.html">Drawing a 2.1 Amplifier With a Valve Up Front</a>
+                                                <span class="tag-post-date">Feb 23, 2019</span>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <p class="text-center mb-0">&copy; 2024 Tech Blog. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Close other tag groups when opening a new one
+        document.querySelectorAll('.tag-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const currentGroup = this.parentNode;
+                if (!currentGroup.classList.contains('expanded')) {
+                    document.querySelectorAll('.tag-group.expanded').forEach(group => {
+                        if (group !== currentGroup) group.classList.remove('expanded');
+                    });
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html> 

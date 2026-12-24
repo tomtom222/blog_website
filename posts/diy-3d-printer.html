@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not Pretty, but It Works: My First 3D Printer - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/diy-printer-front.jpg" alt="Self-built 3D printer with an aluminium extrusion frame and a black heated bed" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>Not Pretty, but It Works: My First 3D Printer</h1>
+                    <div class="blog-meta mb-4">
+                        June 30, 2016
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#3d-printing" class="tag-link">3d-printing</a>
+                            
+                            <a href="../tags.html#making" class="tag-link">making</a>
+                            
+                            <a href="../tags.html#cad" class="tag-link">cad</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>After <a href="motion-simulator.html">the motion platform</a> I became very interested in 3D printers. Ready-made ones were quite expensive at the time, so I decided to build one.</p>
+
+<p>The first drawings are from October 2013: a block for the X and Y axes, one for the Z motor, an idler and a plate for the plastic feed. In June 2016 I had the complete machine as an assembly in Inventor.</p>
+
+<p><em>The photos are from November 2018, after another round of changes to the carriage and extruder.</em></p>
+
+<h2>What it is made of</h2>
+
+<ul>
+<li>a frame of 30 by 30 mm aluminium extrusion, in lengths of 400 and 695 mm</li>
+<li>NEMA 17 stepper motors</li>
+<li>GT2 belts on 36-tooth pulleys</li>
+<li>LM10UU linear bearings on 10 mm rods</li>
+<li>a standard heated bed</li>
+</ul>
+
+<p>It prints about 300 mm high. I made what I could at home and had the rest made from my drawings.</p>
+
+<p><img src="../static/images/diy-printer-top.jpg" alt="The printer seen from above, with the electronics on a side plate" /></p>
+
+<p>If you look closely you can see arrows drawn on the frame with a marker pen. They show which way each axis moves. When you wire and set up your own machine, plus and minus are easy to mix up, and a printer that goes the wrong way hits the end of the rail at full speed.</p>
+
+<h2>How well does it print?</h2>
+
+<p>It can move at 150 mm per second. For good prints I stay at 100 or lower.</p>
+
+<p>That gap is common in home-built printers. The motors can go faster than the frame can stand still. Each quick change of direction makes the machine shake a little, and you see it in the print as faint ripples next to the corners.</p>
+
+<h2>Was it worth it?</h2>
+
+<p>As a way to save money, a printer that takes from 2013 to 2016 is hard to defend. As a way to learn how these machines work, I can recommend it. When something goes wrong now, I know which part to look at, because I once had to choose every one of them.</p>
+
+<p>In 2025 I built a printer again, <a href="voron-trident-build-part-1.html">a Voron Trident</a>. That one came with instructions.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

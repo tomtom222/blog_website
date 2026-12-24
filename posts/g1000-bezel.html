@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starting a G1000 Cockpit Panel With a Pen and a Scanner - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/g1000-frame.png" alt="Hand-traced outline of an LCD panel next to the 3D model of the display frame" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>Starting a G1000 Cockpit Panel With a Pen and a Scanner</h1>
+                    <div class="blog-meta mb-4">
+                        April 18, 2022
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#flight-sim" class="tag-link">flight-sim</a>
+                            
+                            <a href="../tags.html#cad" class="tag-link">cad</a>
+                            
+                            <a href="../tags.html#aviation" class="tag-link">aviation</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>The Garmin G1000 is the pair of big screens you find in many modern small aircraft. It replaces most of the round dials with one display, surrounded by a frame full of buttons and knobs. For my home flight simulator I want one I can touch, and in April 2022 I started on the frame.</p>
+
+<h2>Measuring a screen</h2>
+
+<p>The plan is a real LCD panel behind a frame with the right cut-outs. So the frame has to fit the panel, and a bare LCD panel is an annoying thing to measure. It has mounting ears on the corners, small notches in the edges and no straight place to put calipers.</p>
+
+<p>I put it on a sheet of paper and drew around it with a pen. I marked the screw holes through the ears, drew a line of exactly 50 mm in the middle and put the sheet on the scanner.</p>
+
+<p>The line is what makes it work. A scan has no size of its own once it is inside a CAD program. With the line in the picture you stretch the image until 50 mm measures 50 mm, and the rest of the outline follows.</p>
+
+<p>After that I traced the outline in Autodesk Inventor and had the panel as a 3D part.</p>
+
+<h2>The frame</h2>
+
+<p>For the front I collected photos of the real unit as a reference. The frame has the opening for the screen, larger holes for the knobs and a row of small ones along the bottom for the softkeys.</p>
+
+<p>The softkeys are the twelve buttons under the screen. Their meaning changes with the page you are on, and the screen shows the current label right above each one. If the spacing is off, the labels don't line up with the buttons, so that row decides the scale of everything else.</p>
+
+<p>Most of the drawing was done in two days, and I last saved it a month later.</p>
+
+<h2>What is missing</h2>
+
+<p>There are no electronics yet. It needs buttons, rotary encoders and a small controller that presents itself to the simulator as a joystick. I have built enough keyboards to know that part.</p>
+
+<p>The knobs are the harder half. The G1000 uses double ones, a small knob on top of a larger ring, each turning separately, and most of them can be pressed too. Those encoders exist, but they cost far more than ordinary ones.</p>
+
+<p>The scanner trick is worth remembering. It works for any flat part with an odd shape, and it needs a pen, a ruler and two minutes.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

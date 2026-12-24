@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three Years of Designing My Own Keyboards - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/ergodox-finished.jpg" alt="Both halves of a finished Ergodox with white cases, black keycaps and coloured lights" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>Three Years of Designing My Own Keyboards</h1>
+                    <div class="blog-meta mb-4">
+                        October 13, 2020
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#electronics" class="tag-link">electronics</a>
+                            
+                            <a href="../tags.html#pcb" class="tag-link">pcb</a>
+                            
+                            <a href="../tags.html#keyboards" class="tag-link">keyboards</a>
+                            
+                            <a href="../tags.html#altium" class="tag-link">altium</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>I ran a small business called Loch Engineering, designing and assembling custom mechanical keyboards. My keyboard folder holds four boards from 2017 to 2020: two revisions of a split Ergodox, a Nyquist and a design that began as a 75% board and grew into one with 90 keys.</p>
+
+<h2>The split one</h2>
+
+<p>I wanted an ergonomic keyboard, and the Ergodox is a well-known split layout with a block of thumb keys on each side. At the time you could only get it through group buys on Massdrop, and the ones I read about had quality problems. So I designed my own, with something you couldn't buy: an addressable APA102 light under every key.</p>
+
+<p>Each half has 38 switches, 38 diodes and 38 lights. An ATmega32U4 reads the keys and talks to the computer over USB. The same circuit board serves as the left half and the right half, so I only had to order one design.</p>
+
+<p>Here is the parts list for one half of revision 1.1, from February 2018:</p>
+
+<table>
+<thead>
+<tr>
+  <th>Part</th>
+  <th>Per half</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Cherry-style switch</td>
+  <td>38</td>
+</tr>
+<tr>
+  <td>1N4148 diode</td>
+  <td>38</td>
+</tr>
+<tr>
+  <td>APA102 RGB light</td>
+  <td>38</td>
+</tr>
+<tr>
+  <td>0.1 µF capacitor</td>
+  <td>42</td>
+</tr>
+<tr>
+  <td>ATmega32U4</td>
+  <td>1</td>
+</tr>
+<tr>
+  <td>16 MHz crystal</td>
+  <td>1</td>
+</tr>
+<tr>
+  <td>USB protection chip</td>
+  <td>1</td>
+</tr>
+<tr>
+  <td>Micro USB connector</td>
+  <td>1</td>
+</tr>
+</tbody>
+</table>
+
+<p>The capacitors outnumber the switches. Nearly every light has its own, and that adds up to a lot of tiny parts to place by hand.</p>
+
+<p><img src="../static/images/ergodox-placing.jpg" alt="One half of a keyboard while the parts are placed by hand" /></p>
+
+<p>The lights also needed changes to the existing keyboard firmware. That is written in C, which I had never used before. <a href="https://youtu.be/ZQHLbbsX48s">This short video</a> shows the brightness control and an animation working.</p>
+
+<p><img src="../static/images/ergodox-rack.jpg" alt="Finished Ergodox boards in a rack, before the switches go on" /></p>
+
+<h2>What a keyboard costs</h2>
+
+<p>I kept a spreadsheet that worked out the price at 1, 10, 50, 100, 500 and 1000 keyboards. It covers electronics, switches and circuit boards, and leaves out the case.</p>
+
+<table>
+<thead>
+<tr>
+  <th>Keyboards</th>
+  <th>Parts per keyboard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>167</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>101</td>
+</tr>
+<tr>
+  <td>50</td>
+  <td>73</td>
+</tr>
+<tr>
+  <td>100</td>
+  <td>70</td>
+</tr>
+<tr>
+  <td>1000</td>
+  <td>63</td>
+</tr>
+</tbody>
+</table>
+
+<p>One keyboard only uses about 70 worth of parts. The first one costs 167 because nobody sells you 76 diodes and two crystals at a sensible price. You buy the bag of 100, and ten circuit boards when you need two.</p>
+
+<p>Past a hundred keyboards the price hardly drops any further. The switches and lights cost what they cost.</p>
+
+<h2>The bigger one</h2>
+
+<p>The 75% board started in 2018 with the same recipe: ATmega32U4, a diode and a light per key. In September 2020 I stretched it to 90 keys and swapped the micro USB connector for USB-C.</p>
+
+<p>This one also got a proper mechanical design. I exported the circuit board to Autodesk Inventor, drew a switch plate and a case around it, and split the case into four pieces to print. The last of those files is from 13 October 2020.</p>
+
+<p><img src="../static/images/keyboards-pcb.png" alt="Layout of the Ergodox board next to a 3D model of the 90-key board" /></p>
+
+<h2>What I took from it</h2>
+
+<p>Keyboards are a good way to learn circuit boards. The circuit is simple and repeats itself dozens of times, so you get a lot of practice at layout and soldering. A mistake is easy to find too: the key doesn't work, or the lights stop at the one with the bad joint.</p>
+
+<p>It also taught me to do the sums on parts before falling in love with a design.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Built My Own Mail Client, and Every Account Is a Line - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/mailclient-windows.png" alt="The mail client on Windows with three demo accounts shown as coloured lines down the message list" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>I Built My Own Mail Client, and Every Account Is a Line</h1>
+                    <div class="blog-meta mb-4">
+                        December 06, 2026
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#software" class="tag-link">software</a>
+                            
+                            <a href="../tags.html#dotnet" class="tag-link">dotnet</a>
+                            
+                            <a href="../tags.html#android" class="tag-link">android</a>
+                            
+                            <a href="../tags.html#design" class="tag-link">design</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>I like one thing in a mail program: a single inbox for all my accounts. I paid for a permanent licence of a program that did this well, and then a new version came out that my licence didn't cover.</p>
+
+<p>Thunderbird would have solved it for free. I built my own anyway, for the challenge, together with Claude. The first version was working on 6 December 2026.</p>
+
+<p><em>Some of what follows, such as groups and push, was added in the two weeks after that.</em></p>
+
+<h2>What it does</h2>
+
+<p>It runs on Windows and Android from one code base, in .NET with MAUI. It talks directly to the mail providers and has no server in between. You can read, reply, forward, star, archive, delete and search, across all accounts or in one of them.</p>
+
+<p>There are no plugins and no snooze button. I made a list of what I really use, and it was short.</p>
+
+<h2>The lines</h2>
+
+<p>The first version worked and looked okay-ish. I asked for three new designs and picked the one called Lines.</p>
+
+<p>Every account is a coloured line that runs down the message list, like a metro map. Every message is a stop on the line of the account it came in on. A filled dot is unread and an open one is read. Accounts are the only thing in the app with a colour, and everything else is black, white or grey.</p>
+
+<p>It looks nice, but it also answers a question that every combined inbox has: which address did this arrive on? You see it without reading anything.</p>
+
+<p>With ten accounts it became spaghetti, so you can now put accounts in a group. A group is one line in the big inbox. Open it, and the line splits into the lines of its accounts.</p>
+
+<h2>Strangers send you HTML</h2>
+
+<p>An email is a web page written by someone you don't know. The app removes scripts and forms, and leaves pictures from the internet out until you ask for them. Loading a picture tells the sender that you opened the message.</p>
+
+<p>I tested that with a message full of things that phone home, aimed at a small web server that wrote down every request. Before I clicked "Show pictures" there were none.</p>
+
+<h2>The battery</h2>
+
+<p>After a week my phone seemed to use far more power than with my old mail app. There were two silly causes. The screen that shows a message kept redrawing 60 times a second while it was hidden, and the check for new mail kept running after you left the app.</p>
+
+<p>Both now rest when nobody is looking. New mail comes in over a connection that stays open and sleeps until the server has something to say. On the emulator a message arrived within about half a second, and five minutes in the background cost 0.05 seconds of processor time. I haven't measured the difference on a real phone.</p>
+
+<h2>Would I recommend it?</h2>
+
+<p>As a way to get a mail program, no. Mail is old, and every provider has its own exceptions. One of my accounts was refused for a day by a server that had already accepted the password, and I still don't know why it changed its mind.</p>
+
+<p>As a project it is great. My real mailboxes are in it now, and when something annoys me I can change it.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

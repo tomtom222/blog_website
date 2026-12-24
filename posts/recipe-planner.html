@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Recipe Planner That Reads Any Website - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/recipe-shopping-list.svg" alt="Two recipes in different languages merging into one shopping list line" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>A Recipe Planner That Reads Any Website</h1>
+                    <div class="blog-meta mb-4">
+                        August 09, 2026
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#software" class="tag-link">software</a>
+                            
+                            <a href="../tags.html#python" class="tag-link">python</a>
+                            
+                            <a href="../tags.html#self-hosted" class="tag-link">self-hosted</a>
+                            
+                            <a href="../tags.html#ai" class="tag-link">ai</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>Recipe websites bury the recipe under a life story, use cups, or are in a language only one of us reads. I wanted one place where every recipe looks the same, plus a shopping list that adds itself up.</p>
+
+<p>So I built a planner, together with Claude. You paste a link and it saves the ingredients and steps. You put recipes on a week calendar with the number of people, and it makes one shopping list.</p>
+
+<p><em>It has been running at home since 9 August 2026. The first import on the live version, described below, is from November.</em></p>
+
+<h2>Throwing away the clever part</h2>
+
+<p>The first version was built the sensible way. It used a library that knows hundreds of recipe sites, then looked for hidden recipe data in the page, and only asked a language model if both failed. It also had a list of Dutch words for spoons and cloves.</p>
+
+<p>I deleted all of that. The current version strips the page down to plain text and sends it to a language model once, with a description of the exact fields it should return. The program checks the answer against that description and asks again if something is missing.</p>
+
+<p>It is much less code, and it works for sites and languages I never thought of. It also asks more of the model than reading. The same call:</p>
+
+<ul>
+<li>translates the recipe to English</li>
+<li>converts the amounts to metric and keeps the original in brackets</li>
+<li>gives every ingredient a standard name and a supermarket category</li>
+</ul>
+
+<p>There is a price. Without a key for a language model you can't add recipes at all, where the old version could still manage the well-known sites. And converting a cup of flour to grams is an estimate, which is why the original stays visible.</p>
+
+<p>The model is a setting. Any provider with an OpenAI-compatible interface works, and a small fast one is good enough.</p>
+
+<h2>The shopping list</h2>
+
+<p>For the days you pick, the program scales every ingredient to the number of people, converts everything to grams, millilitres or pieces, and adds up what belongs together.</p>
+
+<p>That last step is where the standard names pay off. "Kipfilet" from a Dutch site and "chicken breast" from an American one both become chicken breast, so they end up on one line. The amounts are added by ordinary code. I wouldn't want a language model doing the sums.</p>
+
+<p>You can open every line to see which recipes it came from, which helps when it says you need 1.4 kilos of onions.</p>
+
+<h2>Does it work?</h2>
+
+<p>The first import on the live version was a butter chicken. It took 7 seconds and came back with 17 ingredients and 4 steps, all in metric.</p>
+
+<p>Pages that only build their content with JavaScript will probably fail, because the program fetches the plain page and doesn't run a browser. Most recipe sites are fine, since they want to be found by search engines.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

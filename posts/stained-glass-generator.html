@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turning a Picture Into a Stained Glass Pattern - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/stained-glass-steps.png" alt="A simple sailing boat picture and two stained glass patterns made from it" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>Turning a Picture Into a Stained Glass Pattern</h1>
+                    <div class="blog-meta mb-4">
+                        November 07, 2025
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#software" class="tag-link">software</a>
+                            
+                            <a href="../tags.html#python" class="tag-link">python</a>
+                            
+                            <a href="../tags.html#making" class="tag-link">making</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>A stained glass window is a picture with strict rules. Every piece has one colour, every piece touches its neighbours, and a piece that is too small or too oddly shaped can't be cut from glass.</p>
+
+<p>In November 2025 I made a small web app that takes a picture and follows those rules. You upload an image, move a few sliders and download the pattern as an SVG file.</p>
+
+<h2>The sliders</h2>
+
+<ul>
+<li><strong>Colours</strong>, from 2 to 10. Every colour is a sheet of glass you have to buy.</li>
+<li><strong>Pieces</strong>, from 10 to 150. More pieces means more detail and a lot more work.</li>
+<li><strong>Sides per piece</strong>, from 3 to 10. Fewer sides are easier to cut.</li>
+<li><strong>Curve</strong>, which bends the straight edges a little.</li>
+</ul>
+
+<h2>How it works</h2>
+
+<p>The program is in Python, with Flask for the page and OpenCV for the image work.</p>
+
+<ol>
+<li>It lays a grid over the picture and moves every crossing by a random amount, so the pattern doesn't look like bathroom tiles.</li>
+<li>It cuts each cell into two triangles.</li>
+<li>It joins neighbouring triangles, similar colours first, until the number of pieces is about what you asked for.</li>
+<li>It gives every piece the average colour of the picture underneath.</li>
+<li>It picks the final colours and joins neighbours that ended up the same.</li>
+</ol>
+
+<p>Step 5 took some thought. The usual way to reduce colours is to average them into groups, and that turns a small bright area into mud. I choose colours that are far apart instead, starting with the one that covers the largest area. A small red boat then stays red.</p>
+
+<h2>What the picture shows</h2>
+
+<p>At the top is a test picture followed by two results. The middle one asked for up to 60 pieces and 8 colours, the right one for 150 pieces and 10 colours.</p>
+
+<p>You get fewer pieces than you ask for, 20 and 66 here, because of that last joining step. The sky becomes one big sheet, which is what you want.</p>
+
+<p>The right-hand one is recognisable. The mountains and the boat are there, and the white and yellow sails kept their colours. In the middle one the boat is gone.</p>
+
+<h2>What I would change</h2>
+
+<p>The problem is step 1. The grid knows nothing about the picture, so the lines of the pattern never follow the lines of the image. The sun is round and gets four squarish pieces.</p>
+
+<p>Someone who designs a window by hand does it the other way around and draws the outlines first. The program should find the edges in the picture, place the points on them and only then divide up the space between. My first plan even said to do it that way, with a proper segmentation method. The grid is what I ended up building.</p>
+
+<p>The other missing part is printing. A pattern is only useful at full size, so it should be split over several sheets of paper with some overlap to line them up.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

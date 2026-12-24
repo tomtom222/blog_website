@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing a 2.1 Amplifier With a Valve Up Front - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/amplifier-blocks.svg" alt="Block diagram: valve preamp feeding left, right and subwoofer power amplifiers" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>Drawing a 2.1 Amplifier With a Valve Up Front</h1>
+                    <div class="blog-meta mb-4">
+                        February 23, 2019
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#electronics" class="tag-link">electronics</a>
+                            
+                            <a href="../tags.html#audio" class="tag-link">audio</a>
+                            
+                            <a href="../tags.html#pcb" class="tag-link">pcb</a>
+                            
+                            <a href="../tags.html#altium" class="tag-link">altium</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>In January 2019 I started on an amplifier for two speakers and a subwoofer. It mixes two eras: valves handle the small signal at the front and modern chips do the heavy lifting at the back.</p>
+
+<p>I drew the schematics and most of the circuit boards over about two months. As far as my files show, it was never built.</p>
+
+<h2>The power side</h2>
+
+<p>The power comes from the LM3886, a chip that DIY builders have used for decades. It is a complete amplifier in one package, with protection against short circuits and overheating.</p>
+
+<p>The left and right speakers get one chip each and the subwoofer gets two. That is four chips on big heatsinks, and it makes the wiring harder than the circuit. The layout of the ground connections decides whether you hear music or a hum.</p>
+
+<h2>The valve side</h2>
+
+<p>The preamplifier uses the 12AU7, a small double valve that is still made today. Two halves in one glass tube is handy for stereo.</p>
+
+<p>Does a valve sound better? It adds a bit of distortion that many people find pleasant, and it glows. I wanted to try it and I won't pretend there was a deeper reason.</p>
+
+<h2>Three power supplies</h2>
+
+<p>This is where the mix of old and new gets you. A chip amplifier wants a positive and a negative voltage with a lot of current. A valve wants about 300 volts with hardly any current, plus 6.3 volts for the heater that makes it glow. The small circuits want a tidy 12 volts.</p>
+
+<p>So the power supply became a project of its own, with separate transformers and separate boards.</p>
+
+<h2>Why it stopped</h2>
+
+<p>The schematic of the valve supply still carries a note in capitals: NEEDS PORTS. That means the connections to the other sheets were never finished. The parts list is an empty file.</p>
+
+<p>I also think the 300 volts helped. Every circuit I had built until then could, at worst, burn my finger. Capacitors at that voltage can stay dangerous long after you pull the plug. You need a way to discharge them, a closed metal case connected to earth and the habit of measuring before touching.</p>
+
+<p>I would still like to hear it. The sensible order is to build the LM3886 half first, use it with an ordinary preamp, and add the valves when the rest works.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

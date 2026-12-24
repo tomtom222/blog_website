@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building a Motion Platform for My Aviation Degree - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/motion-platform.jpg" alt="3D model of the motion platform with three actuators on a triangular base" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>Building a Motion Platform for My Aviation Degree</h1>
+                    <div class="blog-meta mb-4">
+                        April 30, 2012
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#flight-sim" class="tag-link">flight-sim</a>
+                            
+                            <a href="../tags.html#aviation" class="tag-link">aviation</a>
+                            
+                            <a href="../tags.html#making" class="tag-link">making</a>
+                            
+                            <a href="../tags.html#software" class="tag-link">software</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>Most students finish an aviation degree with a report. My final year project at Griffith University was a motion platform: a frame that pitches, rolls and heaves along with the aircraft in Microsoft Flight Simulator X.</p>
+
+<h2>Borrowing a good design</h2>
+
+<p>The mechanical design isn't mine. A retired mechanical engineer had built a platform for himself and gave me permission to copy it.</p>
+
+<p>It stands on a triangular base with three identical actuators. Each one is a black box with a motor, a belt, gears and a set of arms that push up a bar. Raise all three and the platform goes up. Raise one side and it rolls, raise the front and it pitches.</p>
+
+<p><img src="../static/images/motion-actuator.jpg" alt="One actuator with its motor, belt, gears and arms" /></p>
+
+<p><em>The pictures are 3D models I made later. The real one is in the video below.</em></p>
+
+<p>I machined most of the parts at home. Gears were beyond me, and a local gear manufacturer made them for free.</p>
+
+<h2>Getting data out of the simulator</h2>
+
+<p>I wrote the software in Visual Basic. The simulator has to tell the platform what the aircraft is doing, and for that I used FSUIPC, an add-on that lets other programs read values such as pitch and bank.</p>
+
+<p>My program read those values and sent them to the motors through the parallel port, the wide connector that printers used to have. It was already old-fashioned by then, but it has a big advantage for a beginner: you set a number, and eight pins go high or low. You can check it with a multimeter.</p>
+
+<p>Old folders tell you how a project really went. Next to the main program there are separate testers for the parallel port, the serial port and the converter that turns numbers into a voltage. Every part got its own little program first. I still work that way.</p>
+
+<h2>Did it move?</h2>
+
+<p>It did. <a href="https://youtu.be/CaViHj0Yc-M">Here are 22 seconds of the motion platform in action</a>.</p>
+
+<h2>What came out of it</h2>
+
+<p>I went to university to fly, and I came home with a commercial licence and a taste for building machines. This project had metalwork, electronics and software in one, and nobody telling me which of the three was my job.</p>
+
+<p>It also made me curious about 3D printers, which are three motors moving something to an exact position. <a href="diy-3d-printer.html">I built one of those next</a>.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

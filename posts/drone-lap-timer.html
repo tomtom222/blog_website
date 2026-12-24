@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Lap Timer That Listens to Drones - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/drone-timer.jpg" alt="Two assembled black lap timer boards with an ESP32 and a video receiver module" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>A Lap Timer That Listens to Drones</h1>
+                    <div class="blog-meta mb-4">
+                        February 13, 2021
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#electronics" class="tag-link">electronics</a>
+                            
+                            <a href="../tags.html#pcb" class="tag-link">pcb</a>
+                            
+                            <a href="../tags.html#esp32" class="tag-link">esp32</a>
+                            
+                            <a href="../tags.html#drones" class="tag-link">drones</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>Timing a race car is easy: put a beam across the finish line. A racing drone passes that line at high speed, at any height, and never in the same place twice.</p>
+
+<p>Drones do carry something useful, though. Every pilot flies on a live video signal that the drone sends out all the time. If you put a receiver at the finish gate, the signal gets stronger as the drone comes closer and weaker as it flies away. The peak is the moment it passed.</p>
+
+<h2>The board</h2>
+
+<p>I designed a small timer around that idea in the last days of January 2021. By 13 February I had two of them assembled.</p>
+
+<ul>
+<li><strong>ESP32.</strong> It does the measuring and has WiFi, so a phone or laptop can show the laps.</li>
+<li><strong>RX5808.</strong> This is a cheap receiver module for the 5.8 GHz band that analogue drone video uses. It has a pin that outputs the signal strength as a voltage, and that voltage is all the timer needs. The picture itself is ignored.</li>
+<li><strong>Buzzer</strong>, so you can hear a lap being counted.</li>
+<li><strong>Battery input</strong> with an XT60 connector. Every drone pilot has a bag full of those batteries.</li>
+<li><strong>Two power supplies</strong>, 5 volts and 3.3 volts, each with a blue light.</li>
+</ul>
+
+<p><img src="../static/images/lap-timer-schematic.png" alt="The schematic of the lap timer" /></p>
+
+<p>One board follows one drone, because one receiver can only listen to one channel at a time.</p>
+
+<h2>Starting from an older board</h2>
+
+<p>It took three days to design because I didn't start from nothing. I had already made a board with an ESP32 to control a CNC machine, so the processor, the programming connector and the power supply were there to copy.</p>
+
+<p>It is a good reason to keep old projects tidy. A power supply that worked once is worth more than a better one you still have to test.</p>
+
+<h2>The software</h2>
+
+<p>There was no need to write that part. <a href="https://github.com/AlessandroAU/Chorus32-ESP32LapTimer">Chorus32</a> is an open-source lap timer for the ESP32 with this same receiver. I changed the pin numbers to match my board and set it to a single receiver.</p>
+
+<h2>The hard part</h2>
+
+<p>Finding a peak sounds simple until you look at a real signal. It jumps around because of reflections, and the drone's own body blocks the antenna when it turns. A pilot who flies past the back of the gate halfway through the lap also causes a peak, just a smaller one.</p>
+
+<p>So the timer needs a threshold: only count a peak above a certain strength. Set it too low and you get extra laps, too high and you miss real ones. Every track needs its own setting.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

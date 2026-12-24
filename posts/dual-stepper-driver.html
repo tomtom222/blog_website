@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two Big Stepper Motors on One Board - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/stepper-driver-front.jpg" alt="Assembled green stepper driver board with an ESP32, screw terminals and a large black heatsink" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>Two Big Stepper Motors on One Board</h1>
+                    <div class="blog-meta mb-4">
+                        November 08, 2019
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#electronics" class="tag-link">electronics</a>
+                            
+                            <a href="../tags.html#pcb" class="tag-link">pcb</a>
+                            
+                            <a href="../tags.html#esp32" class="tag-link">esp32</a>
+                            
+                            <a href="../tags.html#altium" class="tag-link">altium</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>Most hobby projects with stepper motors use a stack of small modules and a lot of loose wires. That is fine on a workbench. In a machine that has to keep working, every loose wire is a future fault.</p>
+
+<p>In the autumn of 2019 I designed a board for a customer that puts it all in one place: the processor, the drivers for two motors, the power supplies and the terminals. By 8 November the first one was assembled.</p>
+
+<h2>What is on it</h2>
+
+<p>The processor is an ESP32. The motors are driven by two TB6600HG chips from Toshiba, a type that is popular in small CNC machines. The power input is marked 36 volts, and the board makes its own 5 and 3.3 volts from that.</p>
+
+<p>All connections are screw terminals: power, both motors, a fan, a display, a rotary encoder, two switches and a Hall sensor. You can wire the whole machine with one screwdriver.</p>
+
+<p><img src="../static/images/stepper-driver-top.jpg" alt="The board from above" /></p>
+
+<h2>Step, direction, enable</h2>
+
+<p>A stepper driver needs three signals. Each pulse on <em>step</em> turns the motor a tiny bit, <em>direction</em> says which way, and <em>enable</em> switches the motor on.</p>
+
+<p>Those signals go through optocouplers, small parts that pass a signal on with light. There are two kinds on the board, because the signals have different needs. The step pulses are fast and get a fast type. The enable signal changes once in a while, so a slow, ordinary one will do.</p>
+
+<p>Each motor has a block of four DIP switches. Three of them set the size of the steps, and the fourth decides what happens after a fault: stay off or try again. A small trimmer sets the current.</p>
+
+<h2>A motor that stands still</h2>
+
+<p>A stepper motor draws current even when it isn't moving, because that is how it holds its position. The driver and the motor both get hot from doing nothing.</p>
+
+<p>The TB6600HG has a pin that lowers the current. I added a small circuit that watches the step pulses and controls that pin, so the hardware takes care of it. The software doesn't have to remember.</p>
+
+<h2>Heat and copper</h2>
+
+<p>At these currents the circuit board is a component too. The copper is twice as thick as normal, and the production notes say that this is not optional. Thin tracks would act as heaters.</p>
+
+<p>Both driver chips are bolted to one large heatsink along the edge, with a connector for a fan next to it. The board is 90 by 130 mm, and the heatsink decided a good part of that.</p>
+
+<h2>Lights</h2>
+
+<p>I put six lights on it, each with one job:</p>
+
+<ul>
+<li>two blue ones for the 5 and 3.3 volt supplies</li>
+<li>a green one per motor that follows the step pulses</li>
+<li>a red one per motor for a fault</li>
+</ul>
+
+<p>If somebody calls to say that the machine doesn't work, you ask which lights are on. No blue means power, no green means the software isn't sending anything, and red means the driver has shut itself down. That answers most of the question before anyone picks up a screwdriver.</p>
+
+<h2>What I would add</h2>
+
+<p>I found no protection against connecting the power the wrong way around when I looked at the schematic again. There is a fuse, but a fuse is slow and chips are not. With screw terminals it is only a matter of time before someone swaps plus and minus, and one extra part would have covered it.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

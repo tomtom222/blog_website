@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moving Kibble With a Printed Screw - Tech Blog</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Tech Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../tags.html">Tags</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <article class="blog-post p-4 mb-4">
+                    
+                    <figure class="natural-image">
+                        <img src="../static/images/kibble-feeder-parts.png" alt="3D renders of the printed auger screw, funnel and motor mount" loading="lazy">
+                    </figure>
+                    
+                    
+                    <h1>Moving Kibble With a Printed Screw</h1>
+                    <div class="blog-meta mb-4">
+                        July 04, 2019
+                        
+                        <br>
+                        <span class="mt-2">
+                            
+                            <a href="../tags.html#3d-printing" class="tag-link">3d-printing</a>
+                            
+                            <a href="../tags.html#esp32" class="tag-link">esp32</a>
+                            
+                            <a href="../tags.html#embedded" class="tag-link">embedded</a>
+                            
+                            <a href="../tags.html#pets" class="tag-link">pets</a>
+                            
+                        </span>
+                        
+                    </div>
+                    
+                    <div class="markdown-content">
+                        <p>Dry pet food is hard to dose. The pieces are all slightly different, they wedge against each other, and they break into crumbs that get everywhere. In the summer of 2019 I designed a feeder that pushes them out with a screw.</p>
+
+<h2>Why a screw</h2>
+
+<p>An auger moves a fixed amount per turn. If one turn gives you ten grams, three turns give you thirty, without a scale or a sensor. A trapdoor is simpler, but then the portion depends on how long it stays open and how the kibble happens to fall.</p>
+
+<p>The parts, all drawn in Autodesk Inventor and meant for the 3D printer:</p>
+
+<ul>
+<li>a funnel that sits under the food container</li>
+<li>the screw</li>
+<li>a mount for the stepper motor</li>
+<li>a cover that keeps food away from the end of the screw</li>
+<li>a lid, with a knob</li>
+</ul>
+
+<p>I drew the screw twice. The first had fine threads, and a day later I made a coarse one with more room between the turns. A thread has to be wider than the biggest piece of kibble, or it grinds the food instead of moving it.</p>
+
+<h2>Two of everything</h2>
+
+<p>The feeder has two screws, each with its own motor, so two animals can get different portions from one machine. The controller is an ESP32 driving two stepper drivers.</p>
+
+<p>The settings in the code are in turns of the screw:</p>
+
+<pre><code>const float REVERSEREV = 1.00;
+const float M1REV = 2.00;
+const float M2REV = 10.00;
+</code></pre>
+
+<p>The first number is there for jams. After each portion the screw should turn back once, to take the pressure off any piece that is stuck between the thread and the wall.</p>
+
+<p>There is also one pin that switches the power to both motors. A stepper motor draws current even when it stands still, and a feeder stands still nearly all day.</p>
+
+<h2>Where the code stopped</h2>
+
+<p>The last version is from New Year's Eve 2019. It turns both screws slowly one way, then four times as fast the other way, forever. That is a test for the motors and the printed parts.</p>
+
+<p>The function that should feed the animals looks like this:</p>
+
+<pre><code>void foodCycle()
+{
+  //
+};
+</code></pre>
+
+<p>It has a good description above it, though.</p>
+
+<h2>What is left to do</h2>
+
+<p>It needs a clock, a button for an extra portion and a way to notice that a motor is stuck. Newer stepper drivers can detect a stall by themselves, which would make the last one easy.</p>
+
+<p>I would also weigh what comes out. The idea that every turn gives the same amount is reasonable, but I never wrote down a measurement to prove it.</p>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Never miss a hack</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none text-light">RSS</a>
+                        <a href="#" class="text-decoration-none text-light">GitHub</a>
+                        <a href="#" class="text-decoration-none text-light">Twitter</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025 Tech Blog. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
