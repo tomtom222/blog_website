@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "A Signal Decoder on a Tiny RISC-V Chip"
 author: "Thomas"
 date: 2024-04-19

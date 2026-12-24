@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "My Reflow Oven Could Never Have Switched On"
 author: "Thomas"
 date: 2020-10-18

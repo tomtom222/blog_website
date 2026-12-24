@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "Rebuilding My Espresso Machine, Part 1: The Software Came First"
 author: "Thomas"
 date: 2025-06-26

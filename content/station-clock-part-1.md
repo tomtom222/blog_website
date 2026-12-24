@@ -1,4 +1,5 @@
 ---
+# Generated from the project README by sync.py. Edit it there, not here.
 title: "Building a Station Clock Around a Sheet of Glass"
 author: "Thomas"
 date: 2026-09-24

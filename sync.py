@@ -159,7 +159,10 @@ def png_text(name, text):
 def check_image(path, shown):
     data = path.read_bytes()
     if path.suffix.lower() == '.svg':
-        check_private(data.decode('utf-8', 'replace'), shown)
+        # A content credentials block (a signed origin record) is long codes by nature.
+        text = re.sub(r'(<c2pa:manifest\b[^>]*>)[A-Za-z0-9+/=\s]*(</c2pa:manifest>)', r'\1\2',
+                      data.decode('utf-8', 'replace'))
+        check_private(text, shown)
         return data
     try:
         gps = any(exif_has_gps(block) if is_exif else b'GPSL' in block
