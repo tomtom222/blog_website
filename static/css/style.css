@@ -1,12 +1,61 @@
-body { 
-    background-color: #1a1a1a; 
-    color: #e0e0e0; 
+/* What the blog needs on top of me.css. Colours come from there, by name. */
+
+/* Bootstrap takes its colours from the theme too */
+:root {
+    --bs-border-color: var(--line);
+    --bs-code-color: var(--ink);
+    --bs-heading-color: var(--ink);
+}
+
+/* The bar lines up with the page below it */
+.board-bar {
+    padding: 0;
+}
+
+.board-bar .container {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+}
+
+.board-bar nav {
+    margin-left: auto;
+}
+
+footer {
+    color: var(--ink-2);
+}
+
+.blog-post h1 {
+    font-size: 1.875rem;
+    margin-bottom: 0.75rem;
+}
+
+.blog-post h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.blog-post h1 a,
+.blog-post h2 a,
+.blog-post h3 a {
+    color: var(--ink);
+}
+
+.blog-post h2 a:hover,
+.blog-post h3 a:hover {
+    color: var(--accent-strong);
+}
+
+@media (max-width: 640px) {
+    .blog-post h1 { font-size: 1.5rem; }
+    .blog-post h2 { font-size: 1.25rem; }
 }
 
 .blog-post { 
-    background-color: #2a2a2a; 
-    border: 1px solid #3a3a3a; 
-    border-radius: 8px; 
+    background-color: var(--surface); 
+    border: 1px solid var(--line); 
+    border-radius: var(--radius); 
     margin-bottom: 1.5rem; 
     padding: 1.5rem; 
 }
@@ -18,10 +67,9 @@ body {
     width: auto;
     margin: 0 auto 1rem;
     display: block;
-    border-radius: 6px;
+    border-radius: var(--radius-m);
     object-fit: cover;
     object-position: center;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
 }
 
 /* Container to maintain consistent spacing */
@@ -41,19 +89,14 @@ body {
 }
 
 .blog-meta { 
-    color: #888; 
+    color: var(--ink-2); 
     font-size: 0.9rem; 
 }
 
-.navbar { 
-    background-color: #2a2a2a; 
-    border-bottom: 1px solid #3a3a3a; 
-}
-
 .sidebar { 
-    background-color: #2a2a2a; 
-    border: 1px solid #3a3a3a; 
-    border-radius: 8px; 
+    background-color: var(--surface); 
+    border: 1px solid var(--line); 
+    border-radius: var(--radius); 
     padding: 1.5rem; 
 }
 
@@ -61,36 +104,37 @@ body {
     display: inline-block; 
     padding: 0.25rem 0.5rem; 
     margin: 0.25rem; 
-    background-color: #333; 
-    border-radius: 4px; 
-    color: #e0e0e0; 
+    background-color: var(--surface-2); 
+    border-radius: var(--radius-s); 
+    color: var(--ink-2); 
     text-decoration: none; 
 }
 
 .tag-link:hover { 
-    background-color: #444; 
-    color: #fff; 
+    background-color: var(--surface-3); 
+    color: var(--ink); 
 }
 
 .post-preview { 
-    color: #ccc; 
+    color: var(--ink-2); 
     margin: 1rem 0; 
     line-height: 1.6; 
 }
 
 .read-more { 
     display: inline-block; 
-    padding: 0.5rem 1rem; 
-    background-color: #375a7f; 
-    color: #fff; 
+    padding: 0.6rem 1rem; 
+    background-color: var(--accent); 
+    color: var(--accent-ink); 
     text-decoration: none; 
-    border-radius: 4px; 
+    border-radius: var(--radius-m); 
     transition: background-color 0.2s; 
+    font-weight: 600;
 }
 
 .read-more:hover { 
-    background-color: #446e9b; 
-    color: #fff; 
+    background-color: var(--accent-strong); 
+    color: var(--accent-ink); 
 }
 
 .pagination { 
@@ -98,26 +142,27 @@ body {
 }
 
 .page-link { 
-    background-color: #2a2a2a; 
-    border-color: #3a3a3a; 
-    color: #e0e0e0; 
+    background-color: var(--surface); 
+    border-color: var(--line); 
+    color: var(--ink); 
 }
 
 .page-link:hover { 
-    background-color: #375a7f; 
-    border-color: #3a3a3a; 
-    color: #fff; 
+    background-color: var(--surface-2); 
+    border-color: var(--line); 
+    color: var(--ink); 
 }
 
 .page-item.active .page-link { 
-    background-color: #375a7f; 
-    border-color: #375a7f; 
+    background-color: var(--accent); 
+    border-color: var(--accent); 
+    color: var(--accent-ink);
 }
 
 .page-item.disabled .page-link { 
-    background-color: #2a2a2a; 
-    border-color: #3a3a3a; 
-    color: #666; 
+    background-color: var(--surface); 
+    border-color: var(--line); 
+    color: var(--ink-3); 
 }
 
 /* Markdown content styles */
@@ -138,28 +183,43 @@ body {
 .markdown-content img {
     max-width: 100%;
     height: auto;
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     margin: 1em 0;
 }
 
 .markdown-content pre {
-    background-color: #333;
+    background-color: var(--surface-2);
     padding: 1em;
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     overflow-x: auto;
 }
 
 .markdown-content code {
-    background-color: #333;
+    background-color: var(--surface-2);
     padding: 0.2em 0.4em;
-    border-radius: 4px;
+    border-radius: var(--radius-s);
+}
+
+.markdown-content pre code {
+    padding: 0;
+}
+
+.markdown-content table {
+    margin: 1em 0;
+}
+
+.markdown-content th,
+.markdown-content td {
+    padding: 0.5em 1.25em 0.5em 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
 }
 
 .markdown-content blockquote {
-    border-left: 4px solid #3a3a3a;
+    border-left: 4px solid var(--line);
     margin: 1em 0;
     padding-left: 1em;
-    color: #888;
+    color: var(--ink-2);
 }
 
 /* Timeline styles */
@@ -170,14 +230,14 @@ body {
 
 .timeline-month {
     margin-bottom: 1rem;
-    border-radius: 4px;
+    border-radius: var(--radius-s);
     overflow: hidden;
 }
 
 .timeline-month-header {
     padding: 0.5rem 1rem;
-    background-color: #375a7f;
-    color: white;
+    background-color: var(--surface-2);
+    color: var(--ink);
     cursor: pointer;
     display: flex;
     justify-content: space-between;
@@ -186,7 +246,7 @@ body {
 }
 
 .timeline-month-header:hover {
-    background-color: #446e9b;
+    background-color: var(--surface-3);
 }
 
 .timeline-month-count {
@@ -198,7 +258,7 @@ body {
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.3s ease-out;
-    background-color: #2a2a2a;
+    background-color: var(--surface);
 }
 
 .timeline-month.expanded .timeline-month-posts {
@@ -207,7 +267,7 @@ body {
 
 .timeline-post {
     padding: 0.5rem 1rem;
-    border-bottom: 1px solid #3a3a3a;
+    border-bottom: 1px solid var(--line);
 }
 
 .timeline-post:last-child {
@@ -215,28 +275,28 @@ body {
 }
 
 .timeline-post a {
-    color: #e0e0e0;
+    color: var(--ink);
     text-decoration: none;
     font-size: 0.9rem;
     display: block;
 }
 
 .timeline-post a:hover {
-    color: #fff;
+    color: var(--accent-strong);
     text-decoration: underline;
 }
 
 /* Tags Section Styles */
 .tag-group {
     margin-bottom: 0.5rem;
-    border-radius: 4px;
+    border-radius: var(--radius-s);
     overflow: hidden;
 }
 
 .tag-header {
     padding: 0.5rem;
-    background-color: #375a7f;
-    color: white;
+    background-color: var(--surface-2);
+    color: var(--ink);
     cursor: pointer;
     display: flex;
     justify-content: space-between;
@@ -245,7 +305,7 @@ body {
 }
 
 .tag-header:hover {
-    background-color: #446e9b;
+    background-color: var(--surface-3);
 }
 
 .tag-count {
@@ -257,7 +317,7 @@ body {
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.3s ease-out;
-    background-color: #2a2a2a;
+    background-color: var(--surface);
 }
 
 .tag-group.expanded .tag-posts {
@@ -265,8 +325,8 @@ body {
 }
 
 .tag-post-date {
-    font-size: 0.75rem;
-    color: #888;
+    font-size: 0.8125rem;
+    color: var(--ink-2);
     margin-top: 0.25rem;
 }
 
@@ -277,13 +337,13 @@ body {
 }
 
 .view-all-tags a {
-    color: #888;
+    color: var(--ink-2);
     text-decoration: none;
     font-size: 0.85rem;
 }
 
 .view-all-tags a:hover {
-    color: #e0e0e0;
+    color: var(--ink);
     text-decoration: underline;
 }
 
@@ -311,14 +371,13 @@ body {
     content: "→";
     position: absolute;
     left: 0;
-    color: #375a7f;
+    color: var(--ink-3);
 }
 
 .post-image {
     max-height: 350px;
     width: auto;
-    border-radius: 8px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    border-radius: var(--radius-m);
     display: inline-block;
 }
 
@@ -344,7 +403,6 @@ body {
     max-height: 70vh;
     display: inline-block;
     vertical-align: middle;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
 @media (min-width: 1200px) {

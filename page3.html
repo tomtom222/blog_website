@@ -1,38 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0f13">
     <title>Tech Blog</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- The me theme, a copy from the me-theme repo -->
+    <link href="static/css/me.css" rel="stylesheet">
     <!-- Custom CSS -->
     <link href="static/css/style.css" rel="stylesheet">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="ccf61e6a-da8f-4df3-9bb5-42d0cec6f793"></script>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <header class="board-bar mb-4">
         <div class="container">
-            <a class="navbar-brand" href="./index.html">Tech Blog</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="./index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="./tags.html">Tags</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="./about.html">About</a>
-                    </li>
-                </ul>
-            </div>
+            <a class="brand" href="./index.html">Tech Blog</a>
+            <nav aria-label="Pages">
+                <a href="./index.html" aria-current="page">Home</a>
+                <a href="./tags.html">Tags</a>
+                <a href="./about.html">About</a>
+            </nav>
         </div>
-    </nav>
+    </header>
 
     <!-- Main Content -->
     <div class="container">
@@ -44,7 +36,7 @@
                     <div class="img-container">
                         <img src="static/images/espresso-ui-overview.png" alt="Five screens of the espresso controller interface, with a live pressure graph and the settings" class="blog-post-image" loading="lazy" style="max-width: 80%;">
                     </div>
-                    <h2><a href="posts/espresso-machine-part-1.html" class="text-decoration-none text-light">Rebuilding My Espresso Machine, Part 1: The Software Came First</a></h2>
+                    <h2><a href="posts/espresso-machine-part-1.html" class="text-decoration-none">Rebuilding My Espresso Machine, Part 1: The Software Came First</a></h2>
                     <div class="blog-meta mb-3">
                         <span>June 26, 2025</span>
                         
@@ -69,7 +61,7 @@
                     <div class="img-container">
                         <img src="static/images/dcc-half-bits.svg" alt="Diagram of DCC track signal with short half-bits for a one and long half-bits for a zero" class="blog-post-image" loading="lazy" style="max-width: 80%;">
                     </div>
-                    <h2><a href="posts/dcc-signal-decoder.html" class="text-decoration-none text-light">A Signal Decoder on a Tiny RISC-V Chip</a></h2>
+                    <h2><a href="posts/dcc-signal-decoder.html" class="text-decoration-none">A Signal Decoder on a Tiny RISC-V Chip</a></h2>
                     <div class="blog-meta mb-3">
                         <span>April 19, 2024</span>
                         
@@ -96,7 +88,7 @@
                     <div class="img-container">
                         <img src="static/images/g1000-frame.png" alt="Hand-traced outline of an LCD panel next to the 3D model of the display frame" class="blog-post-image" loading="lazy" style="max-width: 80%;">
                     </div>
-                    <h2><a href="posts/g1000-bezel.html" class="text-decoration-none text-light">Starting a G1000 Cockpit Panel With a Pen and a Scanner</a></h2>
+                    <h2><a href="posts/g1000-bezel.html" class="text-decoration-none">Starting a G1000 Cockpit Panel With a Pen and a Scanner</a></h2>
                     <div class="blog-meta mb-3">
                         <span>April 18, 2022</span>
                         
@@ -121,7 +113,7 @@
                     <div class="img-container">
                         <img src="static/images/drone-timer.jpg" alt="Two assembled black lap timer boards with an ESP32 and a video receiver module" class="blog-post-image" loading="lazy" style="max-width: 80%;">
                     </div>
-                    <h2><a href="posts/drone-lap-timer.html" class="text-decoration-none text-light">A Lap Timer That Listens to Drones</a></h2>
+                    <h2><a href="posts/drone-lap-timer.html" class="text-decoration-none">A Lap Timer That Listens to Drones</a></h2>
                     <div class="blog-meta mb-3">
                         <span>February 13, 2021</span>
                         
@@ -148,7 +140,7 @@
                     <div class="img-container">
                         <img src="static/images/reflow-profile.svg" alt="Illustrative reflow temperature profile with preheat, soak, reflow and cooling stages" class="blog-post-image" loading="lazy" style="max-width: 80%;">
                     </div>
-                    <h2><a href="posts/reflow-oven-rewrite.html" class="text-decoration-none text-light">My Reflow Oven Could Never Have Switched On</a></h2>
+                    <h2><a href="posts/reflow-oven-rewrite.html" class="text-decoration-none">My Reflow Oven Could Never Have Switched On</a></h2>
                     <div class="blog-meta mb-3">
                         <span>October 18, 2020</span>
                         
@@ -242,8 +234,8 @@
                     </ul>
                     <p>Not a guidebook, but a chronicle of the life of a 30 something year old software developer with a wide variety of interests.</p>
                     <div class="d-flex gap-3 mt-2">
-                        <a href="https://github.com/yourusername" class="text-decoration-none text-light">GitHub</a>
-                        <a href="https://linkedin.com/in/yourhandle" class="text-decoration-none text-light">LinkedIn</a>
+                        <a href="https://github.com/yourusername" class="text-decoration-none">GitHub</a>
+                        <a href="https://linkedin.com/in/yourhandle" class="text-decoration-none">LinkedIn</a>
                     </div>
                 </div>
                 <!-- Timeline -->
@@ -2162,14 +2154,12 @@
     </div>
 
     <!-- Footer -->
-    <footer class="mt-5 py-4 border-top border-secondary">
+    <footer class="mt-5 py-4 border-top">
         <div class="container">
             <p class="text-center mb-0">&copy; 2024 Tech Blog. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
     document.addEventListener('DOMContentLoaded', function() {
         // Close other tag groups when opening a new one

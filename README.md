@@ -76,7 +76,7 @@ To deploy to GitHub Pages:
 
 ## Features
 
-- Dark theme
+- Light and dark, following the device. The look comes from `static/css/me.css`, an unchanged copy from the me-theme repo; what only the blog needs is in `static/css/style.css`
 - Markdown support
 - Tag filtering
 - Responsive design
